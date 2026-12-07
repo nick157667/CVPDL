@@ -1,0 +1,138 @@
+{
+ "coco_f0": {
+  "dataset": "COCO-20i",
+  "fold": 0,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 12.5,
+   "worse_pct": 8.75,
+   "unchanged_pct": 78.75,
+   "mean_delta_iou": 0.6006105193894676
+  },
+  "gate": {
+   "improved_pct": 12.5,
+   "worse_pct": 1.25,
+   "unchanged_pct": 86.25,
+   "mean_delta_iou": 2.776359126055044
+  }
+ },
+ "coco_f2": {
+  "dataset": "COCO-20i",
+  "fold": 2,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 3.75,
+   "worse_pct": 8.75,
+   "unchanged_pct": 87.5,
+   "mean_delta_iou": -1.8573131560053766
+  },
+  "gate": {
+   "improved_pct": 1.25,
+   "worse_pct": 5.0,
+   "unchanged_pct": 93.75,
+   "mean_delta_iou": -1.5488452165015836
+  }
+ },
+ "lvis_f0": {
+  "dataset": "LVIS-92i",
+  "fold": 0,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 3.75,
+   "worse_pct": 7.5,
+   "unchanged_pct": 88.75,
+   "mean_delta_iou": -1.2361343426698317
+  },
+  "gate": {
+   "improved_pct": 3.75,
+   "worse_pct": 1.25,
+   "unchanged_pct": 95.0,
+   "mean_delta_iou": 1.0853933822033885
+  }
+ },
+ "pascal_f1": {
+  "dataset": "PASCAL-Part",
+  "fold": 1,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 32.5,
+   "worse_pct": 1.25,
+   "unchanged_pct": 66.25,
+   "mean_delta_iou": 8.90849642221428
+  },
+  "gate": {
+   "improved_pct": 21.25,
+   "worse_pct": 1.25,
+   "unchanged_pct": 77.5,
+   "mean_delta_iou": 6.565032521591493
+  }
+ },
+ "paco_f2": {
+  "dataset": "PACO-Part",
+  "fold": 2,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 5.0,
+   "worse_pct": 2.5,
+   "unchanged_pct": 92.5,
+   "mean_delta_iou": 0.8334738571862561
+  },
+  "gate": {
+   "improved_pct": 3.75,
+   "worse_pct": 0.0,
+   "unchanged_pct": 96.25,
+   "mean_delta_iou": 0.724502660390654
+  }
+ },
+ "suim": {
+  "dataset": "SUIM",
+  "fold": 0,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 15.0,
+   "worse_pct": 3.75,
+   "unchanged_pct": 81.25,
+   "mean_delta_iou": 3.624081997397044
+  },
+  "gate": {
+   "improved_pct": 12.5,
+   "worse_pct": 3.75,
+   "unchanged_pct": 83.75,
+   "mean_delta_iou": 3.2171271803024317
+  }
+ },
+ "isaid_f1": {
+  "dataset": "iSAID",
+  "fold": 1,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 6.25,
+   "worse_pct": 7.5,
+   "unchanged_pct": 86.25,
+   "mean_delta_iou": -1.4092610351111177
+  },
+  "gate": {
+   "improved_pct": 3.75,
+   "worse_pct": 2.5,
+   "unchanged_pct": 93.75,
+   "mean_delta_iou": -0.12102242681444153
+  }
+ },
+ "isic": {
+  "dataset": "ISIC",
+  "fold": 0,
+  "episodes": 80,
+  "ss": {
+   "improved_pct": 3.75,
+   "worse_pct": 1.25,
+   "unchanged_pct": 95.0,
+   "mean_delta_iou": 0.9361325011092942
+  },
+  "gate": {
+   "improved_pct": 1.25,
+   "worse_pct": 0.0,
+   "unchanged_pct": 98.75,
+   "mean_delta_iou": 0.6292529179961324
+  }
+ }
+}

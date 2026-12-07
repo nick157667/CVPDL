@@ -1,3 +1,43 @@
+> ## 📌 About this fork（CVPDL 期末專案）
+>
+> This repository is a fork of the official [INSID3](https://github.com/visinf/insid3) code (commit `0c165a1`) with our training-free improvements and a video extension. Every new feature is an option; **with the defaults, outputs are pixel-identical to the official code** (`tools/check_equivalence.py`).
+>
+> | | Official (re-run) | Ours |
+> |---|---|---|
+> | 8 in-context segmentation benchmarks, mean mIoU | 53.5 | **55.7** |
+> | MiniVSPW few-shot video object segmentation, J / F | INSID3 per frame: 56.9 / 65.2 (VIPMT, trained: 32.4 / 36.7) | **63.9 / 72.5** (training-free) |
+> | YouTube-VIS 2021 few-shot VOS (self-built 4 folds, same settings), J / F | INSID3 per frame: 71.2 / 75.0 | **75.3 / 79.9** |
+>
+> **What we added:** Self-Support prototype + leak gate, stability-selected clustering granularity τ, intra-image label propagation, and, for video, label propagation from stability-selected frames.
+>
+> - 📄 Full report (Chinese): [REPORT.md](REPORT.md)
+> - 📦 Datasets and download commands: [dataset.md](dataset.md)
+> - 🧪 Experiment log (26 rounds, problems and fixes): [docs/problem_and_solution.md](docs/problem_and_solution.md)
+> - 📊 Every number of every experiment in one place (tables + CSV): [results/README.md](results/README.md)
+>
+> ### 資料集與實驗結果不在這個 repo 裡
+>
+> 為了讓 repo 保持小（只有程式、報告與報告用到的圖），**資料集、模型權重、原始實驗輸出（mask、log）都沒有上傳**（見 `.gitignore`）。完整下載指令與目錄結構在 [dataset.md](dataset.md)；各資料集的來源：
+>
+> | 資料集 | 來源 |
+> |---|---|
+> | DINOv3 ViT-L/16 權重 | [Meta DINOv3](https://github.com/facebookresearch/dinov3)（或 timm 版轉換，見 dataset.md §0） |
+> | COCO-20i、LVIS-92i、PACO-Part、PASCAL-Part | COCO 2014/2017、VOC 2010 官方影像 + [Matcher](https://github.com/aim-uofa/Matcher) 的切分與標註 |
+> | ISIC 2018 | [ISIC Archive](https://challenge.isic-archive.com/data/#2018) |
+> | Chest X-ray | [Kaggle](https://www.kaggle.com/datasets/nikhilpandey360/chest-xray-masks-and-labels) |
+> | SUIM | [Kaggle suim-merged](https://www.kaggle.com/datasets/heyoujue/suim-merged) |
+> | iSAID-5i | DR-Adapter / INSID3 作者提供的 Google Drive |
+> | PASCAL-5i、FSS-1000、DeepGlobe、PerSeg、Kvasir-SEG | VOC 2012 + SBD、HSNet、PATNet、PerSAM、[simula.no](https://datasets.simula.no/kvasir-seg/) |
+> | DAVIS 2017 | [davischallenge.org](https://davischallenge.org/davis2017/code.html) |
+> | VSPW / MiniVSPW | [HF 鏡像 yu2hi13/VSPW](https://huggingface.co/datasets/yu2hi13/VSPW) + [TTI 切分檔](https://github.com/MSiam/tti_fsvos) |
+> | YouTube-VIS 2021 | HF 鏡像 [royguw/grounding-data](https://huggingface.co/datasets/royguw/grounding-data)（標註）+ [royguw/mm-olmo-images](https://huggingface.co/datasets/royguw/mm-olmo-images)（影像） |
+>
+> 所有實驗的**數字**（表格與 CSV）在 [results/](results/README.md)，檔案很小，有上傳。
+>
+> The original README follows.
+
+---
+
 <div align="center">
 
 # INSID3: Training-Free In-Context Segmentation with DINOv3

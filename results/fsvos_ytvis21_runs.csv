@@ -1,0 +1,13 @@
+run,fold,variant,J,F,per_class_J,source
+test0_orig,0,orig,64.46,69.96,"{""airplane"": 65.8, ""car"": 48.0, ""dog"": 73.2, ""fish"": 66.9, ""giant panda"": 84.8, ""lizard"": 82.3, ""parrot"": 85.2, ""skateboard"": 35.4, ""surfboard"": 33.9, ""truck"": 69.1}",output/fsvos_ytvis21/test0_orig/summary.json
+test0_tsel,0,tsel,66.75,73.16,"{""airplane"": 68.3, ""car"": 53.0, ""dog"": 74.1, ""fish"": 67.4, ""giant panda"": 85.2, ""lizard"": 82.8, ""parrot"": 85.3, ""skateboard"": 39.1, ""surfboard"": 39.6, ""truck"": 72.7}",output/fsvos_ytvis21/test0_tsel/summary.json
+test1_orig,1,orig,71.39,76.87,"{""bear"": 83.6, ""cat"": 83.2, ""duck"": 74.6, ""flying disc"": 43.3, ""giraffe"": 79.4, ""monkey"": 84.3, ""person"": 59.0, ""snake"": 76.1, ""tennis racket"": 46.3, ""turtle"": 84.3}",output/fsvos_ytvis21/test1_orig/summary.json
+test1_tsel,1,tsel,72.73,78.75,"{""bear"": 83.9, ""cat"": 83.6, ""duck"": 75.0, ""flying disc"": 45.0, ""giraffe"": 80.2, ""monkey"": 85.0, ""person"": 64.3, ""snake"": 76.7, ""tennis racket"": 48.9, ""turtle"": 84.6}",output/fsvos_ytvis21/test1_tsel/summary.json
+test2_orig,2,orig,71.93,75.59,"{""bird"": 81.3, ""cow"": 69.2, ""earless seal"": 82.8, ""fox"": 81.0, ""horse"": 68.6, ""motorbike"": 65.3, ""rabbit"": 87.3, ""snowboard"": 27.4, ""tiger"": 83.1, ""whale"": 73.2}",output/fsvos_ytvis21/test2_orig/summary.json
+test2_tsel,2,tsel,72.89,77.17,"{""bird"": 82.1, ""cow"": 69.8, ""earless seal"": 82.7, ""fox"": 81.3, ""horse"": 69.8, ""motorbike"": 66.7, ""rabbit"": 87.7, ""snowboard"": 31.9, ""tiger"": 83.8, ""whale"": 73.1}",output/fsvos_ytvis21/test2_tsel/summary.json
+test3_orig,3,orig,77.22,77.4,"{""boat"": 63.0, ""deer"": 73.2, ""elephant"": 83.7, ""frog"": 80.0, ""leopard"": 80.6, ""mouse"": 77.5, ""shark"": 79.3, ""squirrel"": 71.1, ""train"": 81.4, ""zebra"": 82.5}",output/fsvos_ytvis21/test3_orig/summary.json
+test3_tsel,3,tsel,78.18,78.59,"{""boat"": 66.8, ""deer"": 74.1, ""elephant"": 84.0, ""frog"": 80.6, ""leopard"": 80.9, ""mouse"": 77.6, ""shark"": 80.1, ""squirrel"": 71.5, ""train"": 83.0, ""zebra"": 83.2}",output/fsvos_ytvis21/test3_tsel/summary.json
+test0_prop,0,prop,70.2,76.9,,output/fsvos_ytvis21/test0_prop.log
+test1_prop,1,prop,75.0,81.2,,output/fsvos_ytvis21/test1_prop.log
+test2_prop,2,prop,75.8,80.6,,output/fsvos_ytvis21/test2_prop.log
+test3_prop,3,prop,80.2,80.7,,output/fsvos_ytvis21/test3_prop.log

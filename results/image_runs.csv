@@ -1,0 +1,544 @@
+run,group,dataset,fold,miou,episodes,latency_ms,self_support,ss_max_ref_drop,tau_select,tau_stab_q,intra_prop_w,tau,merge_thresh,crf_mask_refinement,cluster_method,model_size,image_size,shots,seed,max_episodes,data_root,coco_split,tta_flip,pamr,kshot_proto,kshot_backward,source
+base-isaid-f0,base,isaid,0,59.13,1000,657.2,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-isaid-f0_1129_0516/result.json
+base-isaid-f1,base,isaid,1,44.89,1000,578.6,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-isaid-f1_1129_0540/result.json
+base-isaid-f2,base,isaid,2,55.02,1000,656.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-isaid-f2_1129_0602/result.json
+base-lvis-f0,base,lvis,0,39.46,460,668.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f0_1129_0516/result.json
+base-lvis-f1,base,lvis,1,42.26,460,548.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f1_1129_0528/result.json
+base-lvis-f2,base,lvis,2,43.01,460,588.3,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f2_1129_0538/result.json
+base-lvis-f3,base,lvis,3,46.26,460,498.2,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f3_1129_0548/result.json
+base-lvis-f4,base,lvis,4,38.22,460,682.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f4_1129_0558/result.json
+base-lvis-f5,base,lvis,5,43.51,460,610.4,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f5_1129_0610/result.json
+base-lvis-f6,base,lvis,6,46.54,460,540.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f6_1129_0620/result.json
+base-lvis-f7,base,lvis,7,41.41,460,595.8,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f7_1129_0630/result.json
+base-lvis-f8,base,lvis,8,42.28,460,565.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f8_1129_0640/result.json
+base-lvis-f9,base,lvis,9,38.09,460,469.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/base-lvis-f9_1129_0649/result.json
+base-paco-f0,base,paco_part,0,35.25,1000,666.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-paco-f0_1129_0516/result.json
+base-paco-f1,base,paco_part,1,41.98,1000,583.6,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-paco-f1_1129_0540/result.json
+base-paco-f2,base,paco_part,2,40.76,1000,654.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-paco-f2_1129_0602/result.json
+base-paco-f3,base,paco_part,3,35.56,1000,566.6,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/base-paco-f3_1129_0626/result.json
+base-pascal-f0,base,pascal_part,0,45.53,2500,338.4,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,,,mean,vote,output/exp/base-pascal-f0_1129_0020/result.json
+base-pascal-f1,base,pascal_part,1,52.78,959,373.8,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,,,mean,vote,output/exp/base-pascal-f1_1129_0039/result.json
+base-pascal-f2,base,pascal_part,2,45.36,2500,375.6,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,,,mean,vote,output/exp/base-pascal-f2_1129_0047/result.json
+base-pascal-f3,base,pascal_part,3,53.34,2500,397.9,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,,,mean,vote,output/exp/base-pascal-f3_1129_0107/result.json
+base-suim,base,suim,,52.05,3857,545.4,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,,mean,vote,output/exp/base-suim_1129_0129/result.json
+basecrf-coco-f0,basecrf,coco,0,54.1,1000,951.4,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-coco-f0_1129_0227/result.json
+basecrf-coco-f1,basecrf,coco,1,60.09,1000,1121.3,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-coco-f1_1129_0244/result.json
+basecrf-coco-f2,basecrf,coco,2,55.71,1000,1195.6,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-coco-f2_1129_0304/result.json
+basecrf-coco-f3,basecrf,coco,3,56.19,1000,1157.1,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-coco-f3_1129_0325/result.json
+basecrf-pascal-f0,basecrf,pascal_part,0,46.29,2500,1110.6,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-pascal-f0_1129_0557/result.json
+basecrf-pascal-f1,basecrf,pascal_part,1,53.13,959,904.8,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-pascal-f1_1129_0712/result.json
+basecrf-pascal-f2,basecrf,pascal_part,2,45.64,2500,574.7,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-pascal-f2_1129_0744/result.json
+basecrf-pascal-f3,basecrf,pascal_part,3,53.86,2500,255.6,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/basecrf-pascal-f3_1129_0824/result.json
+bench-orig-crf,bench-orig-crf,coco,,57.21,200,315.4,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-orig-crf_1129_0851/result.json
+bench-orig,bench-orig,coco,,56.65,200,260.6,0.0,,,,,0.6,0.2,False,dense,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-orig_1129_0848/result.json
+bench-pooled-ss,bench-pooled-ss,coco,,57.61,200,105.9,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-pooled-ss_1129_0851/result.json
+bench-pooled,bench-pooled,coco,,57.87,200,105.2,0.0,,,,,0.6,0.2,False,pooled,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-pooled_1129_0850/result.json
+bench-scipy-ss-crf,bench-scipy-ss-crf,coco,,59.81,200,257.9,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-scipy-ss-crf_1129_0853/result.json
+bench-scipy-ss,bench-scipy-ss,coco,,59.15,200,203.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-scipy-ss_1129_0849/result.json
+bench-scipy,bench-scipy,coco,,56.65,200,204.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,200,data,val,False,False,mean,vote,output/exp/bench-scipy_1129_0849/result.json
+ext-gate-deepglobe,ext-gate,deepglobe,,49.07,600,1047.4,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-deepglobe_1204_0358/result.json
+ext-gate-fss1000,ext-gate,fss1000,,86.33,2400,1096.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-fss1000_1204_0312/result.json
+ext-gate-kvasir,ext-gate,kvasir,,56.62,600,958.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-kvasir_1204_0413/result.json
+ext-gate-pascal5i-f0,ext-gate,pascal5i,0,71.66,1000,1103.1,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-pascal5i-f0_1204_0312/result.json
+ext-gate-pascal5i-f1,ext-gate,pascal5i,1,76.99,1000,1120.3,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-pascal5i-f1_1204_0332/result.json
+ext-gate-pascal5i-f2,ext-gate,pascal5i,2,73.95,1000,1129.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-pascal5i-f2_1204_0351/result.json
+ext-gate-pascal5i-f3,ext-gate,pascal5i,3,70.37,1000,836.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-pascal5i-f3_1204_0411/result.json
+ext-gate-perseg,ext-gate,perseg,,92.64,176,1099.4,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-gate-perseg_1204_0409/result.json
+ext-orig-deepglobe,ext-orig,deepglobe,,47.52,600,957.4,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-deepglobe_1204_0354/result.json
+ext-orig-fss1000,ext-orig,fss1000,,85.97,2400,988.8,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-fss1000_1204_0312/result.json
+ext-orig-kvasir,ext-orig,kvasir,,56.79,600,927.0,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-kvasir_1204_0407/result.json
+ext-orig-pascal5i-f0,ext-orig,pascal5i,0,63.37,1000,987.4,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-pascal5i-f0_1204_0312/result.json
+ext-orig-pascal5i-f1,ext-orig,pascal5i,1,72.56,1000,988.8,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-pascal5i-f1_1204_0330/result.json
+ext-orig-pascal5i-f2,ext-orig,pascal5i,2,68.83,1000,1011.0,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-pascal5i-f2_1204_0347/result.json
+ext-orig-pascal5i-f3,ext-orig,pascal5i,3,66.31,1000,965.3,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-pascal5i-f3_1204_0405/result.json
+ext-orig-perseg,ext-orig,perseg,,92.74,176,1018.8,0.0,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-orig-perseg_1204_0404/result.json
+ext-ss-deepglobe,ext-ss,deepglobe,,49.22,600,1043.7,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-deepglobe_1204_0358/result.json
+ext-ss-fss1000,ext-ss,fss1000,,86.56,2400,1097.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-fss1000_1204_0312/result.json
+ext-ss-kvasir,ext-ss,kvasir,,56.59,600,959.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-kvasir_1204_0413/result.json
+ext-ss-pascal5i-f0,ext-ss,pascal5i,0,72.24,1000,1103.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-pascal5i-f0_1204_0312/result.json
+ext-ss-pascal5i-f1,ext-ss,pascal5i,1,77.0,1000,1120.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-pascal5i-f1_1204_0332/result.json
+ext-ss-pascal5i-f2,ext-ss,pascal5i,2,74.31,1000,1112.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-pascal5i-f2_1204_0351/result.json
+ext-ss-pascal5i-f3,ext-ss,pascal5i,3,71.59,1000,845.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-pascal5i-f3_1204_0411/result.json
+ext-ss-perseg,ext-ss,perseg,,93.5,176,1086.2,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ext-ss-perseg_1204_0409/result.json
+flip-coco-f0,flip,coco,0,53.78,1000,823.9,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,True,,mean,vote,output/exp/flip-coco-f0_1129_0139/result.json
+k5-max-pooled-f0,k5-max-pooled-f0,coco,,64.44,1000,1210.8,,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,,max,pooled,output/exp/k5-max-pooled-f0_1129_0143/result.json
+k5-max-vote-f0,k5-max-vote-f0,coco,,63.61,1000,801.5,,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,,,max,vote,output/exp/k5-max-vote-f0_1129_0057/result.json
+k5-max-vote-f1,k5-max-vote-f1,coco,,66.44,1000,1211.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,max,vote,output/exp/k5-max-vote-f1_1129_0241/result.json
+k5-mean-pooled-f0,k5-mean-pooled-f0,coco,,64.95,1000,946.0,,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,,,mean,pooled,output/exp/k5-mean-pooled-f0_1129_0117/result.json
+k5-mean-pooled-f1,k5-mean-pooled-f1,coco,,65.83,1000,1329.3,0.0,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,pooled,output/exp/k5-mean-pooled-f1_1129_0304/result.json
+k5-mean-vote-f0,k5-mean-vote-f0,coco,,63.92,1000,795.9,,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,,,mean,vote,output/exp/k5-mean-vote-f0_1129_0038/result.json
+k5-mean-vote-f1,k5-mean-vote-f1,coco,,67.21,1000,1088.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5-mean-vote-f1_1129_0220/result.json
+k5-mean-vote-f2,k5-mean-vote-f2,coco,,64.28,1000,1183.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5-mean-vote-f2_1129_0436/result.json
+k5-mean-vote-f3,k5-mean-vote-f3,coco,,62.39,1000,1332.2,0.0,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5-mean-vote-f3_1129_0522/result.json
+k5ss-pooledbw-f0,k5ss-pooledbw-f0,coco,,66.47,1000,1465.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,pooled,output/exp/k5ss-pooledbw-f0_1129_0252/result.json
+k5ss-pooledbw-f1,k5ss-pooledbw-f1,coco,,66.58,1000,1405.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,pooled,output/exp/k5ss-pooledbw-f1_1129_0319/result.json
+k5ss-vote-f0,k5ss-vote-f0,coco,,64.7,1000,1230.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5ss-vote-f0_1129_0330/result.json
+k5ss-vote-f1,k5ss-vote-f1,coco,,67.17,1000,1118.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5ss-vote-f1_1129_0353/result.json
+k5ss-vote-f2,k5ss-vote-f2,coco,,64.41,1000,1239.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5ss-vote-f2_1129_0459/result.json
+k5ss-vote-f3,k5ss-vote-f3,coco,,63.17,1000,1402.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,5,0,0,data,val,False,False,mean,vote,output/exp/k5ss-vote-f3_1129_0546/result.json
+pooled-coco-f0,pooled,coco,0,53.08,1000,165.8,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,,,,mean,vote,output/exp/pooled-coco-f0_1128_2358/result.json
+pooled-coco-f1,pooled,coco,1,58.93,1000,233.8,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-coco-f1_1129_0021/result.json
+pooled-coco-f2,pooled,coco,2,54.45,1000,252.0,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-coco-f2_1129_0027/result.json
+pooled-coco-f3,pooled,coco,3,53.66,1000,242.8,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-coco-f3_1129_0034/result.json
+pooled-pascal-f0,pooled,pascal_part,0,44.06,2500,250.5,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-pascal-f0_1129_0041/result.json
+pooled-pascal-f1,pooled,pascal_part,1,53.48,959,244.6,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-pascal-f1_1129_0055/result.json
+pooled-pascal-f2,pooled,pascal_part,2,45.02,2500,251.3,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-pascal-f2_1129_0101/result.json
+pooled-pascal-f3,pooled,pascal_part,3,52.16,2500,277.7,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,,,mean,vote,output/exp/pooled-pascal-f3_1129_0116/result.json
+pooled-suim,pooled,suim,,51.18,3857,397.4,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,,mean,vote,output/exp/pooled-suim_1129_0134/result.json
+pooledflip-coco-f0,pooledflip,coco,0,52.34,1000,624.6,,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,True,,mean,vote,output/exp/pooledflip-coco-f0_1129_0158/result.json
+pooledss-coco-f0,pooledss,coco,0,55.2,1000,599.9,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-coco-f0_1129_0314/result.json
+pooledss-coco-f1,pooledss,coco,1,60.53,1000,550.7,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-coco-f1_1129_0325/result.json
+pooledss-coco-f2,pooledss,coco,2,55.23,1000,548.1,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-coco-f2_1129_0335/result.json
+pooledss-coco-f3,pooledss,coco,3,56.68,1000,349.2,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-coco-f3_1129_0345/result.json
+pooledss-isaid-f0,pooledss,isaid,0,58.87,1000,478.7,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-isaid-f0_1129_0639/result.json
+pooledss-isaid-f1,pooledss,isaid,1,41.43,1000,410.4,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-isaid-f1_1129_0648/result.json
+pooledss-isaid-f2,pooledss,isaid,2,55.8,1000,336.3,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-isaid-f2_1129_0656/result.json
+pooledss-lvis-f0,pooledss,lvis,0,35.32,460,655.8,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f0_1129_0557/result.json
+pooledss-lvis-f1,pooledss,lvis,1,37.21,460,688.4,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f1_1129_0603/result.json
+pooledss-lvis-f2,pooledss,lvis,2,37.01,460,623.8,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f2_1129_0609/result.json
+pooledss-lvis-f3,pooledss,lvis,3,41.48,460,507.8,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f3_1129_0614/result.json
+pooledss-lvis-f4,pooledss,lvis,4,35.71,460,499.8,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f4_1129_0618/result.json
+pooledss-lvis-f5,pooledss,lvis,5,41.12,460,478.0,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f5_1129_0623/result.json
+pooledss-lvis-f6,pooledss,lvis,6,43.9,460,508.0,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f6_1129_0627/result.json
+pooledss-lvis-f7,pooledss,lvis,7,39.32,460,540.4,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f7_1129_0631/result.json
+pooledss-lvis-f8,pooledss,lvis,8,39.36,460,515.2,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f8_1129_0636/result.json
+pooledss-lvis-f9,pooledss,lvis,9,34.43,460,541.2,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/pooledss-lvis-f9_1129_0641/result.json
+pooledss-paco-f0,pooledss,paco_part,0,34.4,1000,680.1,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-paco-f0_1129_0557/result.json
+pooledss-paco-f1,pooledss,paco_part,1,41.65,1000,546.6,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-paco-f1_1129_0610/result.json
+pooledss-paco-f2,pooledss,paco_part,2,41.51,1000,500.2,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-paco-f2_1129_0620/result.json
+pooledss-paco-f3,pooledss,paco_part,3,36.81,1000,537.3,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/pooledss-paco-f3_1129_0629/result.json
+pooledss-pascal-f0,pooledss,pascal_part,0,44.44,2500,411.5,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-pascal-f0_1129_0352/result.json
+pooledss-pascal-f1,pooledss,pascal_part,1,62.16,959,341.5,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-pascal-f1_1129_0411/result.json
+pooledss-pascal-f2,pooledss,pascal_part,2,46.17,2500,306.7,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-pascal-f2_1129_0417/result.json
+pooledss-pascal-f3,pooledss,pascal_part,3,53.88,2500,445.2,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-pascal-f3_1129_0432/result.json
+pooledss-suim,pooledss,suim,,53.37,3857,490.1,0.5,,,,,0.6,0.2,False,pooled,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/pooledss-suim_1129_0453/result.json
+ref-iprop-coco-f0,ref-iprop,coco,0,57.38,1000,1890.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-coco-f0_1205_1802/result.json
+ref-iprop-coco-f1,ref-iprop,coco,1,60.5,1000,3836.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-coco-f1_1205_1834/result.json
+ref-iprop-coco-f2,ref-iprop,coco,2,56.37,1000,1791.2,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-coco-f2_1205_1939/result.json
+ref-iprop-coco-f3,ref-iprop,coco,3,58.42,1000,1839.1,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-coco-f3_1205_2009/result.json
+ref-iprop-isaid-f0,ref-iprop,isaid,0,61.24,3108,1187.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-isaid-f0_1205_2212/result.json
+ref-iprop-isaid-f1,ref-iprop,isaid,1,42.57,3657,613.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-isaid-f1_1205_2315/result.json
+ref-iprop-isaid-f2,ref-iprop,isaid,2,55.17,3298,347.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-isaid-f2_1205_2354/result.json
+ref-iprop-isic,ref-iprop,isic,,56.83,600,1260.2,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-isic_1205_2041/result.json
+ref-iprop-lung,ref-iprop,lung,,81.64,600,1255.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lung_1205_2054/result.json
+ref-iprop-lvis-f0,ref-iprop,lvis,0,40.05,2300,2689.2,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f0_1205_1802/result.json
+ref-iprop-lvis-f1,ref-iprop,lvis,1,41.95,2300,1851.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f1_1205_1946/result.json
+ref-iprop-lvis-f2,ref-iprop,lvis,2,43.57,2300,1540.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f2_1205_2058/result.json
+ref-iprop-lvis-f3,ref-iprop,lvis,3,47.63,2300,1502.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f3_1205_2159/result.json
+ref-iprop-lvis-f4,ref-iprop,lvis,4,38.77,2300,1135.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f4_1205_2258/result.json
+ref-iprop-lvis-f5,ref-iprop,lvis,5,45.22,2300,2739.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f5_1205_1802/result.json
+ref-iprop-lvis-f6,ref-iprop,lvis,6,48.16,2300,1843.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f6_1205_1948/result.json
+ref-iprop-lvis-f7,ref-iprop,lvis,7,45.11,2300,1535.5,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f7_1205_2100/result.json
+ref-iprop-lvis-f8,ref-iprop,lvis,8,42.45,2300,1479.1,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f8_1205_2200/result.json
+ref-iprop-lvis-f9,ref-iprop,lvis,9,40.73,2300,1130.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-lvis-f9_1205_2258/result.json
+ref-iprop-paco-f0,ref-iprop,paco_part,0,38.33,2500,2033.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-paco-f0_1205_1802/result.json
+ref-iprop-paco-f1,ref-iprop,paco_part,1,45.61,2500,1526.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-paco-f1_1205_1928/result.json
+ref-iprop-paco-f2,ref-iprop,paco_part,2,43.65,2500,1196.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-paco-f2_1205_2034/result.json
+ref-iprop-paco-f3,ref-iprop,paco_part,3,37.61,2500,1089.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-paco-f3_1205_2125/result.json
+ref-iprop-pascal-f0,ref-iprop,pascal_part,0,48.25,2500,1214.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-pascal-f0_1206_0015/result.json
+ref-iprop-pascal-f1,ref-iprop,pascal_part,1,62.34,959,1974.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-pascal-f1_1205_1923/result.json
+ref-iprop-pascal-f2,ref-iprop,pascal_part,2,47.81,2500,1634.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-pascal-f2_1205_1956/result.json
+ref-iprop-pascal-f3,ref-iprop,pascal_part,3,56.02,2500,1236.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-pascal-f3_1205_2105/result.json
+ref-iprop-suim,ref-iprop,suim,,57.77,3859,1156.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-iprop-suim_1205_2158/result.json
+ref-split-coco-f0,ref-split,coco,0,57.71,1000,3989.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-coco-f0_1206_1149/result.json
+ref-split-coco-f1,ref-split,coco,1,60.19,1000,1542.1,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-coco-f1_1206_1256/result.json
+ref-split-coco-f2,ref-split,coco,2,57.75,1000,1515.2,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-coco-f2_1206_1323/result.json
+ref-split-coco-f3,ref-split,coco,3,58.84,1000,2555.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-coco-f3_1206_1349/result.json
+ref-split-isaid-f0,ref-split,isaid,0,61.63,3108,1240.2,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-isaid-f0_1206_1607/result.json
+ref-split-isaid-f1,ref-split,isaid,1,42.6,3657,930.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-isaid-f1_1206_1714/result.json
+ref-split-isaid-f2,ref-split,isaid,2,55.16,3298,627.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-isaid-f2_1206_1812/result.json
+ref-split-isic,ref-split,isic,,56.91,600,1353.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-isic_1206_1432/result.json
+ref-split-lung,ref-split,lung,,81.64,600,1333.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lung_1206_1447/result.json
+ref-split-lvis-f0,ref-split,lvis,0,40.67,2300,1636.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f0_1206_1420/result.json
+ref-split-lvis-f1,ref-split,lvis,1,42.08,2300,1426.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f1_1206_1524/result.json
+ref-split-lvis-f2,ref-split,lvis,2,43.98,2300,1451.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f2_1206_1620/result.json
+ref-split-lvis-f3,ref-split,lvis,3,47.96,2300,1055.5,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f3_1206_1717/result.json
+ref-split-lvis-f4,ref-split,lvis,4,39.09,2300,1013.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f4_1206_1758/result.json
+ref-split-lvis-f5,ref-split,lvis,5,45.5,2300,1672.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f5_1206_1420/result.json
+ref-split-lvis-f6,ref-split,lvis,6,48.51,2300,1434.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f6_1206_1525/result.json
+ref-split-lvis-f7,ref-split,lvis,7,45.53,2300,1456.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f7_1206_1622/result.json
+ref-split-lvis-f8,ref-split,lvis,8,42.67,2300,1033.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f8_1206_1719/result.json
+ref-split-lvis-f9,ref-split,lvis,9,41.21,2300,995.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-lvis-f9_1206_1759/result.json
+ref-split-paco-f0,ref-split,paco_part,0,38.35,2500,2165.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-paco-f0_1206_1149/result.json
+ref-split-paco-f1,ref-split,paco_part,1,45.71,2500,1511.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-paco-f1_1206_1321/result.json
+ref-split-paco-f2,ref-split,paco_part,2,43.46,2500,1230.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-paco-f2_1206_1426/result.json
+ref-split-paco-f3,ref-split,paco_part,3,37.67,2500,1129.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-paco-f3_1206_1519/result.json
+ref-split-pascal-f0,ref-split,pascal_part,0,48.09,2500,2210.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-pascal-f0_1206_1149/result.json
+ref-split-pascal-f1,ref-split,pascal_part,1,61.7,959,1235.5,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-pascal-f1_1206_1323/result.json
+ref-split-pascal-f2,ref-split,pascal_part,2,47.43,2500,1914.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-pascal-f2_1206_1343/result.json
+ref-split-pascal-f3,ref-split,pascal_part,3,55.85,2500,1268.1,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-pascal-f3_1206_1505/result.json
+ref-split-suim,ref-split,suim,,57.33,3859,1192.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,0.7,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-split-suim_1206_1559/result.json
+ref-ss-coco-f0,ref-ss,coco,0,56.28,1000,1267.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-coco-f0_1129_1855/result.json
+ref-ss-coco-f1,ref-ss,coco,1,61.19,1000,1259.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-coco-f1_1129_1917/result.json
+ref-ss-coco-f2,ref-ss,coco,2,55.67,1000,1240.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-coco-f2_1129_1939/result.json
+ref-ss-coco-f3,ref-ss,coco,3,55.5,1000,1262.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-coco-f3_1129_2001/result.json
+ref-ss-isaid-f0,ref-ss,isaid,0,61.12,3108,668.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-isaid-f0_1129_1821/result.json
+ref-ss-isaid-f1,ref-ss,isaid,1,41.14,3657,1154.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-isaid-f1_1129_1857/result.json
+ref-ss-isaid-f2,ref-ss,isaid,2,54.7,3298,986.4,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-isaid-f2_1129_2011/result.json
+ref-ss-isic,ref-ss,isic,,55.79,600,1112.7,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-isic_1129_2136/result.json
+ref-ss-lung,ref-ss,lung,,78.89,600,628.4,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lung_1129_2308/result.json
+ref-ss-lvis-f0,ref-ss,lvis,0,38.07,2300,1240.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f0_1129_1855/result.json
+ref-ss-lvis-f1,ref-ss,lvis,1,39.92,2300,1252.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f1_1129_1945/result.json
+ref-ss-lvis-f2,ref-ss,lvis,2,42.28,2300,881.4,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f2_1129_2035/result.json
+ref-ss-lvis-f3,ref-ss,lvis,3,44.53,2300,762.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f3_1129_2110/result.json
+ref-ss-lvis-f4,ref-ss,lvis,4,37.38,2300,945.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f4_1129_2141/result.json
+ref-ss-lvis-f5,ref-ss,lvis,5,43.71,2300,639.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f5_1129_2219/result.json
+ref-ss-lvis-f6,ref-ss,lvis,6,44.16,2300,375.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f6_1129_2245/result.json
+ref-ss-lvis-f7,ref-ss,lvis,7,41.74,2300,448.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f7_1129_2300/result.json
+ref-ss-lvis-f8,ref-ss,lvis,8,41.41,2300,377.7,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f8_1129_2319/result.json
+ref-ss-lvis-f9,ref-ss,lvis,9,38.27,2300,343.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-lvis-f9_1129_2334/result.json
+ref-ss-paco-f0,ref-ss,paco_part,0,35.9,2500,965.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-paco-f0_1129_2023/result.json
+ref-ss-paco-f1,ref-ss,paco_part,1,42.57,2500,696.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-paco-f1_1129_2105/result.json
+ref-ss-paco-f2,ref-ss,paco_part,2,42.59,2500,939.2,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-paco-f2_1129_2135/result.json
+ref-ss-paco-f3,ref-ss,paco_part,3,36.39,2500,662.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-paco-f3_1129_2216/result.json
+ref-ss-pascal-f0,ref-ss,pascal_part,0,46.34,2500,653.2,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-pascal-f0_1129_1821/result.json
+ref-ss-pascal-f1,ref-ss,pascal_part,1,62.67,959,894.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-pascal-f1_1129_1850/result.json
+ref-ss-pascal-f2,ref-ss,pascal_part,2,46.51,2500,1212.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-pascal-f2_1129_1905/result.json
+ref-ss-pascal-f3,ref-ss,pascal_part,3,55.52,2500,1146.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-pascal-f3_1129_1957/result.json
+ref-ss-suim,ref-ss,suim,,57.82,3859,924.4,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ss-suim_1129_2127/result.json
+ref-ssa-coco-f0,ref-ssa,coco,0,56.36,1000,838.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-coco-f0_1130_0142/result.json
+ref-ssa-coco-f1,ref-ssa,coco,1,61.61,1000,770.4,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-coco-f1_1130_0157/result.json
+ref-ssa-coco-f2,ref-ssa,coco,2,55.36,1000,766.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-coco-f2_1130_0210/result.json
+ref-ssa-coco-f3,ref-ssa,coco,3,55.32,1000,771.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-coco-f3_1130_0224/result.json
+ref-ssa-isaid-f0,ref-ssa,isaid,0,61.07,3108,505.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-isaid-f0_1130_0343/result.json
+ref-ssa-isaid-f1,ref-ssa,isaid,1,41.07,3657,311.1,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-isaid-f1_1130_0411/result.json
+ref-ssa-isaid-f2,ref-ssa,isaid,2,54.6,3298,315.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-isaid-f2_1130_0431/result.json
+ref-ssa-isic,ref-ssa,isic,,55.79,600,736.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-isic_1130_0238/result.json
+ref-ssa-lung,ref-ssa,lung,,78.89,600,727.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lung_1130_0246/result.json
+ref-ssa-lvis-f0,ref-ssa,lvis,0,38.5,2300,778.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f0_1130_0142/result.json
+ref-ssa-lvis-f1,ref-ssa,lvis,1,40.1,2300,750.6,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f1_1130_0214/result.json
+ref-ssa-lvis-f2,ref-ssa,lvis,2,42.95,2300,670.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f2_1130_0244/result.json
+ref-ssa-lvis-f3,ref-ssa,lvis,3,44.63,2300,635.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f3_1130_0311/result.json
+ref-ssa-lvis-f4,ref-ssa,lvis,4,37.8,2300,623.7,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f4_1130_0337/result.json
+ref-ssa-lvis-f5,ref-ssa,lvis,5,43.8,2300,783.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f5_1130_0142/result.json
+ref-ssa-lvis-f6,ref-ssa,lvis,6,44.93,2300,752.1,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f6_1130_0214/result.json
+ref-ssa-lvis-f7,ref-ssa,lvis,7,41.89,2300,667.6,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f7_1130_0244/result.json
+ref-ssa-lvis-f8,ref-ssa,lvis,8,41.73,2300,631.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f8_1130_0311/result.json
+ref-ssa-lvis-f9,ref-ssa,lvis,9,38.41,2300,628.5,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-lvis-f9_1130_0337/result.json
+ref-ssa-paco-f0,ref-ssa,paco_part,0,35.89,2500,757.8,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-paco-f0_1130_0142/result.json
+ref-ssa-paco-f1,ref-ssa,paco_part,1,42.57,2500,725.6,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-paco-f1_1130_0215/result.json
+ref-ssa-paco-f2,ref-ssa,paco_part,2,42.63,2500,644.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-paco-f2_1130_0247/result.json
+ref-ssa-paco-f3,ref-ssa,paco_part,3,36.46,2500,631.3,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-paco-f3_1130_0315/result.json
+ref-ssa-pascal-f0,ref-ssa,pascal_part,0,46.25,2500,762.7,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-pascal-f0_1130_0142/result.json
+ref-ssa-pascal-f1,ref-ssa,pascal_part,1,61.82,959,735.9,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-pascal-f1_1130_0215/result.json
+ref-ssa-pascal-f2,ref-ssa,pascal_part,2,46.5,2500,727.7,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-pascal-f2_1130_0228/result.json
+ref-ssa-pascal-f3,ref-ssa,pascal_part,3,55.39,2500,636.6,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-pascal-f3_1130_0300/result.json
+ref-ssa-suim,ref-ssa,suim,,57.41,3859,582.0,0.5,,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssa-suim_1130_0327/result.json
+ref-ssgate-coco-f0,ref-ssgate,coco,0,57.06,1000,773.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-coco-f0_1130_1541/result.json
+ref-ssgate-coco-f1,ref-ssgate,coco,1,61.15,1000,774.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-coco-f1_1130_1555/result.json
+ref-ssgate-coco-f2,ref-ssgate,coco,2,56.44,1000,767.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-coco-f2_1130_1608/result.json
+ref-ssgate-coco-f3,ref-ssgate,coco,3,56.56,1000,778.1,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-coco-f3_1130_1622/result.json
+ref-ssgate-isaid-f0,ref-ssgate,isaid,0,61.29,3108,503.8,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-isaid-f0_1130_1741/result.json
+ref-ssgate-isaid-f1,ref-ssgate,isaid,1,41.93,3657,305.9,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-isaid-f1_1130_1808/result.json
+ref-ssgate-isaid-f2,ref-ssgate,isaid,2,54.67,3298,311.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-isaid-f2_1130_1828/result.json
+ref-ssgate-isic,ref-ssgate,isic,,56.03,600,732.8,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-isic_1130_1636/result.json
+ref-ssgate-lung,ref-ssgate,lung,,78.89,600,728.2,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lung_1130_1644/result.json
+ref-ssgate-lvis-f0,ref-ssgate,lvis,0,39.48,2300,756.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f0_1130_1541/result.json
+ref-ssgate-lvis-f1,ref-ssgate,lvis,1,40.68,2300,751.1,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f1_1130_1612/result.json
+ref-ssgate-lvis-f2,ref-ssgate,lvis,2,43.34,2300,670.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f2_1130_1642/result.json
+ref-ssgate-lvis-f3,ref-ssgate,lvis,3,45.67,2300,634.7,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f3_1130_1709/result.json
+ref-ssgate-lvis-f4,ref-ssgate,lvis,4,37.82,2300,621.2,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f4_1130_1735/result.json
+ref-ssgate-lvis-f5,ref-ssgate,lvis,5,44.4,2300,758.1,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f5_1130_1541/result.json
+ref-ssgate-lvis-f6,ref-ssgate,lvis,6,45.5,2300,750.2,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f6_1130_1612/result.json
+ref-ssgate-lvis-f7,ref-ssgate,lvis,7,42.66,2300,669.3,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f7_1130_1642/result.json
+ref-ssgate-lvis-f8,ref-ssgate,lvis,8,42.16,2300,630.7,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f8_1130_1709/result.json
+ref-ssgate-lvis-f9,ref-ssgate,lvis,9,39.01,2300,627.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-lvis-f9_1130_1735/result.json
+ref-ssgate-paco-f0,ref-ssgate,paco_part,0,36.09,2500,732.7,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-paco-f0_1130_1541/result.json
+ref-ssgate-paco-f1,ref-ssgate,paco_part,1,42.88,2500,727.4,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-paco-f1_1130_1613/result.json
+ref-ssgate-paco-f2,ref-ssgate,paco_part,2,42.67,2500,643.4,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-paco-f2_1130_1645/result.json
+ref-ssgate-paco-f3,ref-ssgate,paco_part,3,36.35,2500,630.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-paco-f3_1130_1713/result.json
+ref-ssgate-pascal-f0,ref-ssgate,pascal_part,0,46.44,2500,739.2,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-pascal-f0_1130_1541/result.json
+ref-ssgate-pascal-f1,ref-ssgate,pascal_part,1,61.34,959,733.3,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-pascal-f1_1130_1613/result.json
+ref-ssgate-pascal-f2,ref-ssgate,pascal_part,2,46.44,2500,730.0,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-pascal-f2_1130_1626/result.json
+ref-ssgate-pascal-f3,ref-ssgate,pascal_part,3,55.57,2500,633.6,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-pascal-f3_1130_1658/result.json
+ref-ssgate-suim,ref-ssgate,suim,,57.42,3859,579.4,0.5,0.1,,,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-ssgate-suim_1130_1725/result.json
+ref-tsel-coco-f0,ref-tsel,coco,0,57.14,1000,2500.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-coco-f0_1205_0423/result.json
+ref-tsel-coco-f1,ref-tsel,coco,1,60.17,1000,2579.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-coco-f1_1205_0506/result.json
+ref-tsel-coco-f2,ref-tsel,coco,2,56.11,1000,2657.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-coco-f2_1205_0550/result.json
+ref-tsel-coco-f3,ref-tsel,coco,3,58.11,1000,2261.5,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-coco-f3_1205_0635/result.json
+ref-tsel-isaid-f0,ref-tsel,isaid,0,61.54,3108,1185.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-isaid-f0_1205_0851/result.json
+ref-tsel-isaid-f1,ref-tsel,isaid,1,42.33,3657,626.1,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-isaid-f1_1205_0954/result.json
+ref-tsel-isaid-f2,ref-tsel,isaid,2,55.0,3298,345.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-isaid-f2_1205_1034/result.json
+ref-tsel-isic,ref-tsel,isic,,56.25,600,1551.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-isic_1205_0714/result.json
+ref-tsel-lung,ref-tsel,lung,,81.0,600,1524.9,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lung_1205_0730/result.json
+ref-tsel-lvis-f0,ref-tsel,lvis,0,40.18,2300,2545.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f0_1205_0423/result.json
+ref-tsel-lvis-f1,ref-tsel,lvis,1,41.76,2300,2406.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f1_1205_0603/result.json
+ref-tsel-lvis-f2,ref-tsel,lvis,2,43.65,2300,1569.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f2_1205_0736/result.json
+ref-tsel-lvis-f3,ref-tsel,lvis,3,47.69,2300,1500.3,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f3_1205_0838/result.json
+ref-tsel-lvis-f4,ref-tsel,lvis,4,38.89,2300,1163.1,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f4_1205_0937/result.json
+ref-tsel-lvis-f5,ref-tsel,lvis,5,45.39,2300,2603.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f5_1205_0423/result.json
+ref-tsel-lvis-f6,ref-tsel,lvis,6,48.0,2300,2365.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f6_1205_0605/result.json
+ref-tsel-lvis-f7,ref-tsel,lvis,7,44.91,2300,1618.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f7_1205_0737/result.json
+ref-tsel-lvis-f8,ref-tsel,lvis,8,42.58,2300,1474.8,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f8_1205_0840/result.json
+ref-tsel-lvis-f9,ref-tsel,lvis,9,40.58,2300,1139.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-lvis-f9_1205_0938/result.json
+ref-tsel-paco-f0,ref-tsel,paco_part,0,38.18,2500,1873.5,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-paco-f0_1205_0423/result.json
+ref-tsel-paco-f1,ref-tsel,paco_part,1,45.6,2500,1909.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-paco-f1_1205_0543/result.json
+ref-tsel-paco-f2,ref-tsel,paco_part,2,43.6,2500,1384.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-paco-f2_1205_0705/result.json
+ref-tsel-paco-f3,ref-tsel,paco_part,3,37.59,2500,1095.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-paco-f3_1205_0804/result.json
+ref-tsel-pascal-f0,ref-tsel,pascal_part,0,48.22,2500,1922.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-pascal-f0_1205_0423/result.json
+ref-tsel-pascal-f1,ref-tsel,pascal_part,1,61.45,959,2189.4,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-pascal-f1_1205_0545/result.json
+ref-tsel-pascal-f2,ref-tsel,pascal_part,2,47.5,2500,2025.7,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-pascal-f2_1205_0621/result.json
+ref-tsel-pascal-f3,ref-tsel,pascal_part,3,55.72,2500,1246.0,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-pascal-f3_1205_0747/result.json
+ref-tsel-suim,ref-tsel,suim,,57.28,3859,1156.6,0.5,0.1,"[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]",0.95,,0.6,0.2,True,dense,large,1024,1,0,0,data_ref,val,False,False,mean,vote,output/exp/ref-tsel-suim_1205_0840/result.json
+scipy-coco-f0,scipy,coco,0,53.62,1000,285.4,,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,,,mean,vote,output/exp/scipy-coco-f0_1129_0014/result.json
+scipy-coco-f1,scipy,coco,1,59.49,1000,580.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/scipy-coco-f1_1129_0628/result.json
+scipy-coco-f2,scipy,coco,2,55.37,1000,522.4,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/scipy-coco-f2_1129_0639/result.json
+scipy-coco-f3,scipy,coco,3,55.43,1000,507.0,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/scipy-coco-f3_1129_0648/result.json
+seed1-base-coco-f0,seed1-base,coco,0,53.41,1000,339.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-coco-f0_1129_0855/result.json
+seed1-base-coco-f1,seed1-base,coco,1,60.2,1000,246.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-coco-f1_1129_0906/result.json
+seed1-base-coco-f2,seed1-base,coco,2,59.36,1000,336.6,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-coco-f2_1129_0855/result.json
+seed1-base-coco-f3,seed1-base,coco,3,54.56,1000,246.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-coco-f3_1129_0906/result.json
+seed1-base-isaid-f0,seed1-base,isaid,0,61.42,1000,594.3,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-isaid-f0_1129_1047/result.json
+seed1-base-isaid-f1,seed1-base,isaid,1,40.01,1000,267.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-isaid-f1_1129_1110/result.json
+seed1-base-isaid-f2,seed1-base,isaid,2,50.64,1000,253.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-isaid-f2_1129_1120/result.json
+seed1-base-paco-f0,seed1-base,paco_part,0,35.95,1000,594.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-paco-f0_1129_1047/result.json
+seed1-base-paco-f1,seed1-base,paco_part,1,39.33,1000,598.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-paco-f1_1129_1047/result.json
+seed1-base-paco-f2,seed1-base,paco_part,2,40.57,1000,594.2,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-paco-f2_1129_1047/result.json
+seed1-base-paco-f3,seed1-base,paco_part,3,36.69,1000,593.0,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-base-paco-f3_1129_1047/result.json
+seed1-base-pascal-f0,seed1-base,pascal_part,0,44.54,2500,481.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-pascal-f0_1129_0935/result.json
+seed1-base-pascal-f1,seed1-base,pascal_part,1,52.48,959,512.2,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-pascal-f1_1129_0935/result.json
+seed1-base-pascal-f2,seed1-base,pascal_part,2,43.45,2500,480.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-pascal-f2_1129_0935/result.json
+seed1-base-pascal-f3,seed1-base,pascal_part,3,52.7,2500,477.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-pascal-f3_1129_0935/result.json
+seed1-base-suim,seed1-base,suim,,53.08,3857,456.6,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-base-suim_1129_0935/result.json
+seed1-ss-coco-f0,seed1-ss,coco,0,56.59,1000,251.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-coco-f0_1129_0901/result.json
+seed1-ss-coco-f1,seed1-ss,coco,1,62.17,1000,241.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-coco-f1_1129_0911/result.json
+seed1-ss-coco-f2,seed1-ss,coco,2,59.33,1000,250.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-coco-f2_1129_0901/result.json
+seed1-ss-coco-f3,seed1-ss,coco,3,55.62,1000,241.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-coco-f3_1129_0911/result.json
+seed1-ss-isaid-f0,seed1-ss,isaid,0,61.49,1000,616.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-isaid-f0_1129_1058/result.json
+seed1-ss-isaid-f1,seed1-ss,isaid,1,40.69,1000,261.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-isaid-f1_1129_1115/result.json
+seed1-ss-isaid-f2,seed1-ss,isaid,2,52.87,1000,257.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-isaid-f2_1129_1124/result.json
+seed1-ss-paco-f0,seed1-ss,paco_part,0,36.77,1000,619.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-paco-f0_1129_1058/result.json
+seed1-ss-paco-f1,seed1-ss,paco_part,1,40.9,1000,618.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-paco-f1_1129_1058/result.json
+seed1-ss-paco-f2,seed1-ss,paco_part,2,42.09,1000,616.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-paco-f2_1129_1058/result.json
+seed1-ss-paco-f3,seed1-ss,paco_part,3,37.38,1000,614.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,1000,data,val,False,False,mean,vote,output/exp/seed1-ss-paco-f3_1129_1058/result.json
+seed1-ss-pascal-f0,seed1-ss,pascal_part,0,44.68,2500,481.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-pascal-f0_1129_0957/result.json
+seed1-ss-pascal-f1,seed1-ss,pascal_part,1,62.01,959,515.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-pascal-f1_1129_0944/result.json
+seed1-ss-pascal-f2,seed1-ss,pascal_part,2,45.71,2500,481.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-pascal-f2_1129_0957/result.json
+seed1-ss-pascal-f3,seed1-ss,pascal_part,3,54.58,2500,477.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-pascal-f3_1129_0957/result.json
+seed1-ss-suim,seed1-ss,suim,,56.04,3857,350.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,1,0,data,val,False,False,mean,vote,output/exp/seed1-ss-suim_1129_1008/result.json
+seed2-base-coco-f0,seed2-base,coco,0,51.84,1000,239.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-base-coco-f0_1129_0915/result.json
+seed2-base-coco-f1,seed2-base,coco,1,60.68,1000,254.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-base-coco-f1_1129_0925/result.json
+seed2-base-coco-f2,seed2-base,coco,2,56.53,1000,239.4,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-base-coco-f2_1129_0915/result.json
+seed2-base-coco-f3,seed2-base,coco,3,53.73,1000,253.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-base-coco-f3_1129_0925/result.json
+seed2-base-isaid-f0,seed2-base,isaid,0,60.49,1000,594.1,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,1000,data,val,False,False,mean,vote,output/exp/seed2-base-isaid-f0_1129_1047/result.json
+seed2-base-isaid-f1,seed2-base,isaid,1,40.86,1000,266.3,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,1000,data,val,False,False,mean,vote,output/exp/seed2-base-isaid-f1_1129_1110/result.json
+seed2-base-isaid-f2,seed2-base,isaid,2,47.39,1000,252.3,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,1000,data,val,False,False,mean,vote,output/exp/seed2-base-isaid-f2_1129_1120/result.json
+seed2-base-suim,seed2-base,suim,,53.42,3857,349.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-base-suim_1129_1006/result.json
+seed2-ss-coco-f0,seed2-ss,coco,0,55.17,1000,242.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-ss-coco-f0_1129_0920/result.json
+seed2-ss-coco-f1,seed2-ss,coco,1,62.25,1000,263.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-ss-coco-f1_1129_0930/result.json
+seed2-ss-coco-f2,seed2-ss,coco,2,57.83,1000,244.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-ss-coco-f2_1129_0920/result.json
+seed2-ss-coco-f3,seed2-ss,coco,3,55.07,1000,264.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-ss-coco-f3_1129_0930/result.json
+seed2-ss-isaid-f0,seed2-ss,isaid,0,60.6,1000,616.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,1000,data,val,False,False,mean,vote,output/exp/seed2-ss-isaid-f0_1129_1058/result.json
+seed2-ss-isaid-f1,seed2-ss,isaid,1,40.79,1000,259.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,1000,data,val,False,False,mean,vote,output/exp/seed2-ss-isaid-f1_1129_1115/result.json
+seed2-ss-isaid-f2,seed2-ss,isaid,2,47.52,1000,258.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,1000,data,val,False,False,mean,vote,output/exp/seed2-ss-isaid-f2_1129_1124/result.json
+seed2-ss-suim,seed2-ss,suim,,56.23,3857,206.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,2,0,data,val,False,False,mean,vote,output/exp/seed2-ss-suim_1129_1031/result.json
+ss-coco-f0,ss,coco,0,56.1,1000,723.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-coco-f0_1129_0252/result.json
+ss-coco-f1,ss,coco,1,61.79,1000,624.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-coco-f1_1129_0306/result.json
+ss-coco-f2,ss,coco,2,56.92,1000,665.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-coco-f2_1129_0317/result.json
+ss-coco-f3,ss,coco,3,56.68,1000,643.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-coco-f3_1129_0329/result.json
+ss-isaid-f0,ss,isaid,0,59.32,1000,619.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-isaid-f0_1129_0528/result.json
+ss-isaid-f1,ss,isaid,1,43.77,1000,612.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-isaid-f1_1129_0550/result.json
+ss-isaid-f2,ss,isaid,2,57.88,1000,628.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-isaid-f2_1129_0614/result.json
+ss-lvis-f0,ss,lvis,0,38.88,460,714.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f0_1129_0522/result.json
+ss-lvis-f1,ss,lvis,1,42.2,460,602.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f1_1129_0533/result.json
+ss-lvis-f2,ss,lvis,2,43.44,460,650.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f2_1129_0543/result.json
+ss-lvis-f3,ss,lvis,3,45.11,460,559.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f3_1129_0553/result.json
+ss-lvis-f4,ss,lvis,4,38.07,460,707.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f4_1129_0604/result.json
+ss-lvis-f5,ss,lvis,5,44.21,460,619.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f5_1129_0615/result.json
+ss-lvis-f6,ss,lvis,6,46.13,460,548.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f6_1129_0625/result.json
+ss-lvis-f7,ss,lvis,7,42.23,460,596.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f7_1129_0635/result.json
+ss-lvis-f8,ss,lvis,8,42.26,460,487.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f8_1129_0645/result.json
+ss-lvis-f9,ss,lvis,9,38.1,460,576.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ss-lvis-f9_1129_0653/result.json
+ss-paco-f0,ss,paco_part,0,36.18,1000,627.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-paco-f0_1129_0528/result.json
+ss-paco-f1,ss,paco_part,1,42.57,1000,631.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-paco-f1_1129_0551/result.json
+ss-paco-f2,ss,paco_part,2,41.91,1000,623.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-paco-f2_1129_0614/result.json
+ss-paco-f3,ss,paco_part,3,36.61,1000,595.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ss-paco-f3_1129_0637/result.json
+ss-pascal-f0,ss,pascal_part,0,45.95,2500,545.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-pascal-f0_1129_0341/result.json
+ss-pascal-f1,ss,pascal_part,1,62.11,959,526.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-pascal-f1_1129_0406/result.json
+ss-pascal-f2,ss,pascal_part,2,46.73,2500,479.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-pascal-f2_1129_0415/result.json
+ss-pascal-f3,ss,pascal_part,3,54.75,2500,585.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-pascal-f3_1129_0437/result.json
+ss-suim,ss,suim,,55.06,3857,628.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ss-suim_1129_0504/result.json
+sscrf-coco-f0,sscrf,coco,0,56.64,1000,1000.1,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-coco-f0_1129_0350/result.json
+sscrf-coco-f1,sscrf,coco,1,62.48,1000,790.5,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-coco-f1_1129_0408/result.json
+sscrf-coco-f2,sscrf,coco,2,57.37,1000,778.5,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-coco-f2_1129_0422/result.json
+sscrf-coco-f3,sscrf,coco,3,57.45,1000,1126.7,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-coco-f3_1129_0436/result.json
+sscrf-pascal-f0,sscrf,pascal_part,0,46.73,2500,595.1,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-pascal-f0_1129_0646/result.json
+sscrf-pascal-f1,sscrf,pascal_part,1,62.48,959,936.6,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-pascal-f1_1129_0728/result.json
+sscrf-pascal-f2,sscrf,pascal_part,2,47.03,2500,303.6,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-pascal-f2_1129_0810/result.json
+sscrf-pascal-f3,sscrf,pascal_part,3,55.27,2500,256.3,0.5,,,,,0.6,0.2,True,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/sscrf-pascal-f3_1129_0835/result.json
+ssg-coco-f0,ssg,coco,0,54.72,1000,603.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-coco-f0_1129_0708/result.json
+ssg-coco-f1,ssg,coco,1,60.56,1000,608.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-coco-f1_1129_0720/result.json
+ssg-coco-f2,ssg,coco,2,56.77,1000,601.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-coco-f2_1129_0731/result.json
+ssg-coco-f3,ssg,coco,3,56.11,1000,545.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-coco-f3_1129_0742/result.json
+ssg-isaid-f0,ssg,isaid,0,59.06,1000,596.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-isaid-f0_1129_0708/result.json
+ssg-isaid-f1,ssg,isaid,1,44.25,1000,595.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-isaid-f1_1129_0720/result.json
+ssg-isaid-f2,ssg,isaid,2,56.31,1000,599.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-isaid-f2_1129_0731/result.json
+ssg-lvis-f0,ssg,lvis,0,39.21,460,591.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f0_1129_0708/result.json
+ssg-lvis-f1,ssg,lvis,1,42.87,460,600.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f1_1129_0713/result.json
+ssg-lvis-f2,ssg,lvis,2,44.03,460,592.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f2_1129_0719/result.json
+ssg-lvis-f3,ssg,lvis,3,45.43,460,597.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f3_1129_0724/result.json
+ssg-lvis-f4,ssg,lvis,4,38.53,460,583.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f4_1129_0729/result.json
+ssg-lvis-f5,ssg,lvis,5,43.65,460,585.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f5_1129_0734/result.json
+ssg-lvis-f6,ssg,lvis,6,46.47,460,590.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f6_1129_0739/result.json
+ssg-lvis-f7,ssg,lvis,7,41.21,460,550.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f7_1129_0744/result.json
+ssg-lvis-f8,ssg,lvis,8,42.17,460,489.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f8_1129_0749/result.json
+ssg-lvis-f9,ssg,lvis,9,37.63,460,496.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,460,data,val,False,False,mean,vote,output/exp/ssg-lvis-f9_1129_0753/result.json
+ssg-paco-f0,ssg,paco_part,0,35.69,1000,553.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-paco-f0_1129_0742/result.json
+ssg-paco-f1,ssg,paco_part,1,42.06,1000,461.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-paco-f1_1129_0752/result.json
+ssg-paco-f2,ssg,paco_part,2,41.13,1000,343.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-paco-f2_1129_0801/result.json
+ssg-paco-f3,ssg,paco_part,3,36.34,1000,355.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,1000,data,val,False,False,mean,vote,output/exp/ssg-paco-f3_1129_0807/result.json
+ssg-pascal-f0,ssg,pascal_part,0,45.9,2500,603.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-pascal-f0_1129_0708/result.json
+ssg-pascal-f1,ssg,pascal_part,1,57.98,959,608.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-pascal-f1_1129_0736/result.json
+ssg-pascal-f2,ssg,pascal_part,2,46.6,2500,602.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-pascal-f2_1129_0708/result.json
+ssg-pascal-f3,ssg,pascal_part,3,54.52,2500,532.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-pascal-f3_1129_0736/result.json
+ssg-suim,ssg,suim,,54.04,3857,356.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,0,data,val,False,False,mean,vote,output/exp/ssg-suim_1129_0752/result.json
+t2-base-cocotrn0,t2-base-cocotrn0,coco,,58.92,500,719.0,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-base-cocotrn0_1130_0024/result.json
+t2-base-cocotrn1,t2-base-cocotrn1,coco,,55.92,500,723.5,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-base-cocotrn1_1130_0031/result.json
+t2-base-lvistrn0,t2-base-lvistrn0,lvis,,20.88,500,405.9,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-base-lvistrn0_1130_0120/result.json
+t2-base-lvistrn1,t2-base-lvistrn1,lvis,,20.5,500,199.8,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-base-lvistrn1_1130_0138/result.json
+t2-ss-cocotrn0,t2-ss-cocotrn0,coco,,59.46,500,792.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ss-cocotrn0_1130_0024/result.json
+t2-ss-cocotrn1,t2-ss-cocotrn1,coco,,56.25,500,789.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ss-cocotrn1_1130_0031/result.json
+t2-ss-lvistrn0,t2-ss-lvistrn0,lvis,,21.2,500,251.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ss-lvistrn0_1130_0133/result.json
+t2-ss-lvistrn1,t2-ss-lvistrn1,lvis,,20.22,500,450.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ss-lvistrn1_1130_0040/result.json
+t2-ssa02-cocotrn0,t2-ssa02-cocotrn0,coco,,59.19,500,805.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa02-cocotrn0_1130_0024/result.json
+t2-ssa02-cocotrn1,t2-ssa02-cocotrn1,coco,,56.08,500,793.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa02-cocotrn1_1130_0032/result.json
+t2-ssa02-lvistrn0,t2-ssa02-lvistrn0,lvis,,21.14,500,421.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa02-lvistrn0_1130_0120/result.json
+t2-ssa02-lvistrn1,t2-ssa02-lvistrn1,lvis,,20.31,500,413.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa02-lvistrn1_1130_0129/result.json
+t2-ssa05-cocotrn0,t2-ssa05-cocotrn0,coco,,59.32,500,804.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa05-cocotrn0_1130_0024/result.json
+t2-ssa05-cocotrn1,t2-ssa05-cocotrn1,coco,,56.55,500,793.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa05-cocotrn1_1130_0031/result.json
+t2-ssa05-lvistrn0,t2-ssa05-lvistrn0,lvis,,21.16,500,454.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa05-lvistrn0_1130_0039/result.json
+t2-ssa05-lvistrn1,t2-ssa05-lvistrn1,lvis,,20.51,500,200.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssa05-lvistrn1_1130_0045/result.json
+t2-ssg3-cocotrn0,t2-ssg3-cocotrn0,coco,,59.06,500,800.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssg3-cocotrn0_1130_0024/result.json
+t2-ssg3-cocotrn1,t2-ssg3-cocotrn1,coco,,55.92,500,795.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssg3-cocotrn1_1130_0031/result.json
+t2-ssg3-lvistrn0,t2-ssg3-lvistrn0,lvis,,20.98,500,407.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssg3-lvistrn0_1130_0142/result.json
+t2-ssg3-lvistrn1,t2-ssg3-lvistrn1,lvis,,20.38,500,399.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssg3-lvistrn1_1130_0041/result.json
+t2-ssref0-cocotrn0,t2-ssref0-cocotrn0,coco,,59.46,500,807.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref0-cocotrn0_1130_0024/result.json
+t2-ssref0-cocotrn1,t2-ssref0-cocotrn1,coco,,56.25,500,800.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref0-cocotrn1_1130_0031/result.json
+t2-ssref05-cocotrn0,t2-ssref05-cocotrn0,coco,,59.46,500,809.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref05-cocotrn0_1130_0024/result.json
+t2-ssref05-cocotrn1,t2-ssref05-cocotrn1,coco,,56.25,500,797.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref05-cocotrn1_1130_0032/result.json
+t2-ssref05-lvistrn1,t2-ssref05-lvistrn1,lvis,,20.22,500,456.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref05-lvistrn1_1130_0040/result.json
+t2-ssref10-cocotrn0,t2-ssref10-cocotrn0,coco,,59.46,500,806.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref10-cocotrn0_1130_0024/result.json
+t2-ssref10-cocotrn1,t2-ssref10-cocotrn1,coco,,56.25,500,801.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref10-cocotrn1_1130_0031/result.json
+t2-ssref20-cocotrn0,t2-ssref20-cocotrn0,coco,,59.46,500,434.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref20-cocotrn0_1130_0120/result.json
+t2-ssref20-cocotrn1,t2-ssref20-cocotrn1,coco,,55.93,500,425.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref20-cocotrn1_1130_0124/result.json
+t2-ssref20-lvistrn0,t2-ssref20-lvistrn0,lvis,,21.2,500,197.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref20-lvistrn0_1130_0136/result.json
+t2-ssref20-lvistrn1,t2-ssref20-lvistrn1,lvis,,20.22,500,412.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref20-lvistrn1_1130_0129/result.json
+t2-ssref30-cocotrn0,t2-ssref30-cocotrn0,coco,,58.37,500,433.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref30-cocotrn0_1130_0120/result.json
+t2-ssref30-cocotrn1,t2-ssref30-cocotrn1,coco,,55.92,500,417.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref30-cocotrn1_1130_0128/result.json
+t2-ssref30-lvistrn0,t2-ssref30-lvistrn0,lvis,,21.1,500,425.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref30-lvistrn0_1130_0124/result.json
+t2-ssref30-lvistrn1,t2-ssref30-lvistrn1,lvis,,20.25,500,200.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref30-lvistrn1_1130_0140/result.json
+t2-ssref40-cocotrn0,t2-ssref40-cocotrn0,coco,,58.19,500,427.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref40-cocotrn0_1130_0124/result.json
+t2-ssref40-cocotrn1,t2-ssref40-cocotrn1,coco,,56.37,500,416.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref40-cocotrn1_1130_0128/result.json
+t2-ssref40-lvistrn0,t2-ssref40-lvistrn0,lvis,,21.03,500,424.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref40-lvistrn0_1130_0124/result.json
+t2-ssref40-lvistrn1,t2-ssref40-lvistrn1,lvis,,20.38,500,254.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t2-ssref40-lvistrn1_1130_0133/result.json
+t4-gate10-cocotrn0,t4-gate10-cocotrn0,coco,,60.27,500,199.4,0.5,0.1,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data_ref,trn,False,False,mean,vote,output/exp/t4-gate10-cocotrn0_1130_1539/result.json
+tune-L18-trn0,tune-L18-trn0,coco,,39.14,500,698.4,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-L18-trn0_1129_0213/result.json
+tune-L20-trn0,tune-L20-trn0,coco,,47.38,500,633.7,,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,,mean,vote,output/exp/tune-L20-trn0_1129_0203/result.json
+tune-crf-trn0,tune-crf-trn0,coco,,58.0,500,902.3,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-crf-trn0_1129_0227/result.json
+tune-crf-trn1,tune-crf-trn1,coco,,56.11,500,897.7,0.0,,,,,0.6,0.2,True,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-crf-trn1_1129_0245/result.json
+tune-dense-flip-trn0,tune-dense-flip-trn0,coco,,58.39,500,706.0,,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,True,,mean,vote,output/exp/tune-dense-flip-trn0_1129_0122/result.json
+tune-dense-flip-trn1,tune-dense-flip-trn1,coco,,56.52,500,656.6,,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,True,,mean,vote,output/exp/tune-dense-flip-trn1_1129_0130/result.json
+tune-dense-t0.60-trn0,tune-dense-t0.60-trn0,coco,,57.53,500,360.0,,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-dense-t0.60-trn0_1129_0001/result.json
+tune-dense-t0.60-trn1,tune-dense-t0.60-trn1,coco,,55.39,500,315.6,,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-dense-t0.60-trn1_1129_0020/result.json
+tune-pamr320-trn0,tune-pamr320-trn0,coco,,56.77,500,681.0,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,True,mean,vote,output/exp/tune-pamr320-trn0_1129_0211/result.json
+tune-pamr320-trn1,tune-pamr320-trn1,coco,,54.76,500,527.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,True,mean,vote,output/exp/tune-pamr320-trn1_1129_0235/result.json
+tune-pamr512-trn0,tune-pamr512-trn0,coco,,57.54,500,563.7,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,True,mean,vote,output/exp/tune-pamr512-trn0_1129_0221/result.json
+tune-pamr512-trn1,tune-pamr512-trn1,coco,,55.63,500,522.2,0.0,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,True,mean,vote,output/exp/tune-pamr512-trn1_1129_0240/result.json
+tune-pooled-t0.50-trn0,tune-pooled-t0.50-trn0,coco,,55.52,500,154.0,,,,,,0.5,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.50-trn0_1129_0014/result.json
+tune-pooled-t0.50-trn1,tune-pooled-t0.50-trn1,coco,,50.42,500,246.9,,,,,,0.5,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.50-trn1_1129_0024/result.json
+tune-pooled-t0.55-trn0,tune-pooled-t0.55-trn0,coco,,55.79,500,153.4,,,,,,0.55,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.55-trn0_1129_0016/result.json
+tune-pooled-t0.55-trn1,tune-pooled-t0.55-trn1,coco,,53.79,500,254.7,,,,,,0.55,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.55-trn1_1129_0027/result.json
+tune-pooled-t0.60-trn0,tune-pooled-t0.60-trn0,coco,,56.72,500,246.0,,,,,,0.6,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.60-trn0_1129_0006/result.json
+tune-pooled-t0.60-trn1,tune-pooled-t0.60-trn1,coco,,54.95,500,248.1,,,,,,0.6,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.60-trn1_1129_0031/result.json
+tune-pooled-t0.65-trn0,tune-pooled-t0.65-trn0,coco,,56.01,500,242.3,,,,,,0.65,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.65-trn0_1129_0010/result.json
+tune-pooled-t0.65-trn1,tune-pooled-t0.65-trn1,coco,,54.76,500,253.0,,,,,,0.65,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.65-trn1_1129_0034/result.json
+tune-pooled-t0.70-trn0,tune-pooled-t0.70-trn0,coco,,56.39,500,152.1,,,,,,0.7,0.2,False,pooled,large,1024,1,0,500,data,trn,,,mean,vote,output/exp/tune-pooled-t0.70-trn0_1129_0018/result.json
+tune-ss0.2-trn0,tune-ss0.2-trn0,coco,,58.77,500,574.6,0.2,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.2-trn0_1129_0222/result.json
+tune-ss0.2-trn1,tune-ss0.2-trn1,coco,,56.58,500,495.5,0.2,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.2-trn1_1129_0244/result.json
+tune-ss0.3-trn0,tune-ss0.3-trn0,coco,,59.78,500,732.0,0.3,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,,mean,vote,output/exp/tune-ss0.3-trn0_1129_0209/result.json
+tune-ss0.3-trn1,tune-ss0.3-trn1,coco,,56.67,500,571.5,0.3,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.3-trn1_1129_0236/result.json
+tune-ss0.3flip-trn0,tune-ss0.3flip-trn0,coco,,60.16,500,858.4,0.3,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,True,False,mean,vote,output/exp/tune-ss0.3flip-trn0_1129_0232/result.json
+tune-ss0.3flip-trn1,tune-ss0.3flip-trn1,coco,,57.35,500,1134.0,0.3,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,True,False,mean,vote,output/exp/tune-ss0.3flip-trn1_1129_0254/result.json
+tune-ss0.3pooled-trn0,tune-ss0.3pooled-trn0,coco,,57.74,500,465.6,0.3,,,,,0.6,0.2,False,pooled,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.3pooled-trn0_1129_0240/result.json
+tune-ss0.3pooled-trn1,tune-ss0.3pooled-trn1,coco,,56.08,500,596.5,0.3,,,,,0.6,0.2,False,pooled,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.3pooled-trn1_1129_0304/result.json
+tune-ss0.4-trn0,tune-ss0.4-trn0,coco,,60.17,500,495.9,0.4,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.4-trn0_1129_0227/result.json
+tune-ss0.4-trn1,tune-ss0.4-trn1,coco,,56.63,500,544.7,0.4,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.4-trn1_1129_0249/result.json
+tune-ss0.5-trn0,tune-ss0.5-trn0,coco,,60.21,500,608.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.5-trn0_1129_0220/result.json
+tune-ss0.5-trn1,tune-ss0.5-trn1,coco,,56.58,500,526.5,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.5-trn1_1129_0242/result.json
+tune-ss0.5x2-trn0,tune-ss0.5x2-trn0,coco,,59.69,500,591.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.5x2-trn0_1129_0231/result.json
+tune-ss0.5x2-trn1,tune-ss0.5x2-trn1,coco,,56.86,500,774.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.5x2-trn1_1129_0251/result.json
+tune-ss0.7-trn0,tune-ss0.7-trn0,coco,,59.89,500,495.0,0.7,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.7-trn0_1129_0226/result.json
+tune-ss0.7-trn1,tune-ss0.7-trn1,coco,,56.89,500,496.6,0.7,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss0.7-trn1_1129_0246/result.json
+tune-ss1280-trn0,tune-ss1280-trn0,coco,,60.24,500,855.7,0.5,,,,,0.6,0.2,False,scipy,large,1280,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ss1280-trn0_1129_0410/result.json
+tune-ssa0.15-trn0,tune-ssa0.15-trn0,coco,,57.69,500,664.4,0.5,,,,,0.6,0.15,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssa0.15-trn0_1129_0314/result.json
+tune-ssa0.25-trn0,tune-ssa0.25-trn0,coco,,58.76,500,672.1,0.5,,,,,0.6,0.25,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssa0.25-trn0_1129_0320/result.json
+tune-ssad0.2-0.75-trn0,tune-ssad0.2-0.75-trn0,coco,,60.11,500,557.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssad0.2-0.75-trn0_1129_0425/result.json
+tune-ssad0.2-0.85-trn0,tune-ssad0.2-0.85-trn0,coco,,60.01,500,550.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssad0.2-0.85-trn0_1129_0430/result.json
+tune-ssbg0-trn0,tune-ssbg0-trn0,coco,,60.11,500,778.4,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssbg0-trn0_1129_0253/result.json
+tune-ssbg0.05-trn0,tune-ssbg0.05-trn0,coco,,60.14,500,691.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssbg0.05-trn0_1129_0301/result.json
+tune-ssbg0.1-trn0,tune-ssbg0.1-trn0,coco,,60.16,500,628.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssbg0.1-trn0_1129_0307/result.json
+tune-ssens4to8-trn0,tune-ssens4to8-trn0,coco,,60.38,500,940.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssens4to8-trn0_1129_0348/result.json
+tune-ssens567-trn0,tune-ssens567-trn0,coco,,60.4,500,936.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssens567-trn0_1129_0330/result.json
+tune-ssens567-trn1,tune-ssens567-trn1,coco,,56.69,500,747.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssens567-trn1_1129_0356/result.json
+tune-ssens5to7x5-trn0,tune-ssens5to7x5-trn0,coco,,60.32,500,1034.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssens5to7x5-trn0_1129_0339/result.json
+tune-sserode1-trn0,tune-sserode1-trn0,coco,,60.21,500,558.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-sserode1-trn0_1129_0405/result.json
+tune-ssgate16-trn0,tune-ssgate16-trn0,coco,,60.13,500,670.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssgate16-trn0_1129_0537/result.json
+tune-ssgate16-trn1,tune-ssgate16-trn1,coco,,56.64,500,562.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssgate16-trn1_1129_0549/result.json
+tune-ssgate64-trn0,tune-ssgate64-trn0,coco,,59.55,500,649.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssgate64-trn0_1129_0543/result.json
+tune-ssguard2-trn0,tune-ssguard2-trn0,coco,,59.25,500,602.0,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssguard2-trn0_1129_0653/result.json
+tune-ssguard2-trn1,tune-ssguard2-trn1,coco,,56.21,500,433.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssguard2-trn1_1129_0659/result.json
+tune-ssguard3-trn0,tune-ssguard3-trn0,coco,,60.27,500,275.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssguard3-trn0_1129_0703/result.json
+tune-ssguard3-trn1,tune-ssguard3-trn1,coco,,56.99,500,276.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssguard3-trn1_1129_0705/result.json
+tune-ssguard4-trn0,tune-ssguard4-trn0,coco,,59.9,500,597.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssguard4-trn0_1129_0653/result.json
+tune-ssguard4-trn1,tune-ssguard4-trn1,coco,,57.1,500,433.9,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssguard4-trn1_1129_0659/result.json
+tune-ssintra-trn0,tune-ssintra-trn0,coco,,59.81,500,338.1,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssintra-trn0_1129_0855/result.json
+tune-ssintra-trn1,tune-ssintra-trn1,coco,,56.71,500,335.6,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssintra-trn1_1129_0858/result.json
+tune-sspm-trn0,tune-sspm-trn0,coco,,60.36,500,536.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-sspm-trn0_1129_0426/result.json
+tune-sspm-trn1,tune-sspm-trn1,coco,,56.68,500,545.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-sspm-trn1_1129_0431/result.json
+tune-sspmw-trn0,tune-sspmw-trn0,coco,,60.63,500,593.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-sspmw-trn0_1129_0448/result.json
+tune-sspmw-trn1,tune-sspmw-trn1,coco,,56.68,500,554.3,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-sspmw-trn1_1129_0502/result.json
+tune-sspmwflip-trn0,tune-sspmwflip-trn0,coco,,60.4,500,886.7,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,True,False,mean,vote,output/exp/tune-sspmwflip-trn0_1129_0454/result.json
+tune-sspmwflip-trn1,tune-sspmwflip-trn1,coco,,57.15,500,871.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,True,False,mean,vote,output/exp/tune-sspmwflip-trn1_1129_0507/result.json
+tune-ssw-trn0,tune-ssw-trn0,coco,,60.37,500,601.8,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssw-trn0_1129_0437/result.json
+tune-ssw-trn1,tune-ssw-trn1,coco,,56.69,500,597.2,0.5,,,,,0.6,0.2,False,scipy,large,1024,1,0,500,data,trn,False,False,mean,vote,output/exp/tune-ssw-trn1_1129_0442/result.json
+vitb-base-coco-f0,vitb-base,coco,0,48.95,1000,331.0,0.0,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-base-coco-f0_1129_0436/result.json
+vitb-base-coco-f1,vitb-base,coco,1,55.05,1000,340.4,0.0,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-base-coco-f1_1129_0450/result.json
+vitb-base-coco-f2,vitb-base,coco,2,51.88,1000,323.9,0.0,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-base-coco-f2_1129_0504/result.json
+vitb-base-coco-f3,vitb-base,coco,3,51.7,1000,439.2,0.0,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-base-coco-f3_1129_0518/result.json
+vitb-ss-coco-f0,vitb-ss,coco,0,50.87,1000,389.2,0.5,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-ss-coco-f0_1129_0443/result.json
+vitb-ss-coco-f1,vitb-ss,coco,1,54.83,1000,380.4,0.5,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-ss-coco-f1_1129_0457/result.json
+vitb-ss-coco-f2,vitb-ss,coco,2,51.58,1000,397.9,0.5,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-ss-coco-f2_1129_0511/result.json
+vitb-ss-coco-f3,vitb-ss,coco,3,51.56,1000,416.4,0.5,,,,,0.6,0.2,False,scipy,base,1024,1,0,0,data,val,False,False,mean,vote,output/exp/vitb-ss-coco-f3_1129_0527/result.json
+prof-fast,prof-fast,coco,,56.65,200,250.3,,,,,,0.6,0.2,False,dense,large,1024,1,0,200,data,,,,mean,vote,output/profile/prof-fast_1128_2352/result.json
+prof-grid,prof-grid,coco,,29.91,200,286.6,,,,,,0.6,0.2,False,grid,large,1024,1,0,200,data,,,,mean,vote,output/profile/prof-grid_1128_2353/result.json
+prof-orig,prof-orig,coco,,56.65,200,260.5,,,,,,0.6,0.2,False,dense,large,1024,1,0,200,data,,,,mean,vote,output/profile/prof-orig_1128_2351/result.json
+prof-pooled,prof-pooled,coco,,57.87,200,105.0,,,,,,0.6,0.2,False,pooled,large,1024,1,0,200,data,,,,mean,vote,output/profile/prof-pooled_1128_2356/result.json
+prof-scipy,prof-scipy,coco,,56.65,200,199.2,,,,,,0.6,0.2,False,scipy,large,1024,1,0,200,data,,,,mean,vote,output/profile/prof-scipy_1128_2356/result.json
+ref-orig-coco-f0,ref-orig,coco,0,55.5,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-coco-f0.log
+ref-orig-coco-f1,ref-orig,coco,1,61.0,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-coco-f1.log
+ref-orig-coco-f2,ref-orig,coco,2,55.9,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-coco-f2.log
+ref-orig-coco-f3,ref-orig,coco,3,55.3,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-coco-f3.log
+ref-orig-isaid-f0,ref-orig,isaid,0,60.8,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-isaid-f0.log
+ref-orig-isaid-f1,ref-orig,isaid,1,39.6,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-isaid-f1.log
+ref-orig-isaid-f2,ref-orig,isaid,2,53.8,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-isaid-f2.log
+ref-orig-isic,ref-orig,isic,,56.1,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-isic.log
+ref-orig-lung,ref-orig,lung,,78.9,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lung.log
+ref-orig-lvis-f0,ref-orig,lvis,0,39.8,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f0.log
+ref-orig-lvis-f1,ref-orig,lvis,1,40.3,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f1.log
+ref-orig-lvis-f2,ref-orig,lvis,2,43.5,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f2.log
+ref-orig-lvis-f3,ref-orig,lvis,3,45.5,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f3.log
+ref-orig-lvis-f4,ref-orig,lvis,4,38.3,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f4.log
+ref-orig-lvis-f5,ref-orig,lvis,5,44.1,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f5.log
+ref-orig-lvis-f6,ref-orig,lvis,6,45.2,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f6.log
+ref-orig-lvis-f7,ref-orig,lvis,7,42.2,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f7.log
+ref-orig-lvis-f8,ref-orig,lvis,8,42.0,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f8.log
+ref-orig-lvis-f9,ref-orig,lvis,9,38.6,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-lvis-f9.log
+ref-orig-paco-f0,ref-orig,paco_part,0,35.5,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-paco-f0.log
+ref-orig-paco-f1,ref-orig,paco_part,1,42.1,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-paco-f1.log
+ref-orig-paco-f2,ref-orig,paco_part,2,41.3,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-paco-f2.log
+ref-orig-paco-f3,ref-orig,paco_part,3,35.5,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-paco-f3.log
+ref-orig-pascal-f0,ref-orig,pascal_part,0,46.1,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-pascal-f0.log
+ref-orig-pascal-f1,ref-orig,pascal_part,1,53.6,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-pascal-f1.log
+ref-orig-pascal-f2,ref-orig,pascal_part,2,45.2,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-pascal-f2.log
+ref-orig-pascal-f3,ref-orig,pascal_part,3,53.7,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-pascal-f3.log
+ref-orig-suim,ref-orig,suim,,54.6,,,,,,,,,,True,,,,,,,data_ref,,,,,,final_project/insid3_official/output/exp/ref-orig-suim.log

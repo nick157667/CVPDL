@@ -74,3 +74,60 @@ def crf_refine(crf_module, band_px: int, p_core: float, tgt_image: torch.Tensor,
     result[inside_core] = True
     result[outside_core] = False
     return result
+
+
+# ──────── [Ours] PAMR: Pixel-Adaptive Mask Refinement ────────
+# Araslanov & Roth, "Single-Stage Semantic Segmentation from Image Labels",
+# CVPR 2020. Parameter-free: each pixel's label is repeatedly replaced by a
+# colour-affinity-weighted average of its (dilated) 3x3 neighbours.
+
+def _local_unfold(x: torch.Tensor, dilation: int) -> torch.Tensor:
+    """(B,C,H,W) -> (B,C,8,H,W): the 8 neighbours at the given dilation."""
+    B, C, H, W = x.shape
+    xp = F.pad(x, [dilation] * 4, mode='replicate')
+    cols = F.unfold(xp, kernel_size=3, dilation=dilation)  # (B, C*9, H*W)
+    cols = cols.view(B, C, 9, H, W)
+    return torch.cat([cols[:, :, :4], cols[:, :, 5:]], dim=2)
+
+
+@torch.no_grad()
+def pamr_refine(image: torch.Tensor, mask: torch.Tensor, size: int = 320,
+                iters: int = 10, dilations=(1, 2, 4, 8, 12, 24),
+                band_patches: float = 1.0) -> torch.Tensor:
+    """Refine a binary feature-resolution mask with PAMR.
+
+    Args:
+        image: (1,3,H,W) normalized target image.
+        mask:  (h,w) bool mask.
+    Returns:
+        (size,size) bool mask.
+    """
+    img = F.interpolate(image.float(), size=(size, size), mode='bilinear', align_corners=False)
+    prob = F.interpolate(mask[None, None].float(), size=(size, size), mode='bilinear', align_corners=False)
+    probs = torch.cat([1 - prob, prob], dim=1)
+
+    # Affinities (computed once): -|I_i - I_j| / (0.1 * std_neighbourhood)
+    xs = torch.cat([_local_unfold(img, d) for d in dilations], dim=2)  # (1,3,8D,H,W)
+    diff = (xs - img.unsqueeze(2)).abs()
+    std = xs.std(dim=2, keepdim=True)
+    aff = -(diff / (1e-8 + 0.1 * std)).mean(dim=1, keepdim=True)        # (1,1,8D,H,W)
+    aff = F.softmax(aff, dim=2)
+
+    for _ in range(iters):
+        nb = torch.cat([_local_unfold(probs, d) for d in dilations], dim=2)  # (1,2,8D,H,W)
+        probs = (nb * aff).sum(dim=2)
+    refined = probs[0, 1] > probs[0, 0]
+    if band_patches <= 0:
+        return refined
+    # Only let PAMR decide inside a band of +-band_patches feature cells around
+    # the coarse boundary; keep the coarse decision elsewhere (avoids holes in
+    # textured interiors).
+    coarse = prob[0, 0] > 0.5
+    r = max(1, int(round(band_patches * size / mask.shape[-1])))
+    k = torch.ones(1, 1, 2 * r + 1, 2 * r + 1, device=coarse.device)
+    cnt = F.conv2d(coarse[None, None].float(), k, padding=r)[0, 0]
+    inside, outside = cnt >= k.numel(), cnt == 0
+    out = refined.clone()
+    out[inside] = True
+    out[outside] = False
+    return out

@@ -6,3 +6,36 @@ output
 data
 pretrain
 CRF
+# ======================================================================
+# Added for our fork. Nothing below is pushed: datasets, weights and raw experiment
+# outputs stay on the local machine (download instructions: dataset.md / README.md).
+# ======================================================================
+# ---- datasets (several hundred GB; see dataset.md) ----
+data_official/
+data_ref/
+third_party/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.parquet
+*.mp4
+# ---- model weights ----
+pretrain_src/
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+# ---- raw experiment outputs (masks, logs, caches; tens of GB) ----
+# output/ is already ignored above. outputs/ holds generated figures: only the ones the
+# report shows (outputs/report/) are kept; every other run output is ignored.
+outputs/*
+!outputs/report/
+outputs/report/vos/
+outputs/report/vos_v2/
+*.npz
+*.npy
+*.log
+# ---- local tooling ----
+.claude/

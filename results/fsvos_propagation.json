@@ -1,0 +1,187 @@
+{
+ "note": "這些結果由 `tools/fsvos_propfuse.py` 印在終端機上、沒有自動存檔，這裡是手動抄錄（來源：執行輸出與 docs/problem_and_solution.md 第 15、17、18 輪）。「–」= 當時只記錄了 J&F。J&F 是程式印出的值（由未四捨五入的 J、F 計算）。test 的「只用傳播」已用 `tools/fsvos_visualize.py score` 逐影片重算，加總後 J 63.94，與這裡一致。",
+ "rows": [
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "VSS（w=0，與第 6 輪相同）",
+   "JF": 71.1,
+   "note": "第 15 輪"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "VSS（w=0，與第 6 輪相同）",
+   "JF": 62.4,
+   "note": "第 15 輪"
+  },
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "VSS + 傳播融合 w=0.7",
+   "JF": 71.6,
+   "note": "第 15 輪；val 上最好"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "VSS + 傳播融合 w=0.7",
+   "JF": 62.8,
+   "note": "第 15 輪；val 上最好"
+  },
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "只用傳播 w=1（K=5）",
+   "J": 67.7,
+   "F": 76.6,
+   "JF": 72.2,
+   "note": "第 15 輪（第 17 輪重跑的對照，J&F 72.2 / 61.8）"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "只用傳播 w=1（K=5）",
+   "J": 55.4,
+   "F": 68.1,
+   "JF": 61.8,
+   "note": "第 15 輪（第 17 輪重跑的對照，J&F 72.2 / 61.8）"
+  },
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "前 10 名中互相驗證挑 5 幀",
+   "J": 67.9,
+   "F": 76.8,
+   "JF": 72.4,
+   "note": "第 17 輪"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "前 10 名中互相驗證挑 5 幀",
+   "J": 56.1,
+   "F": 68.1,
+   "JF": 62.1,
+   "note": "第 17 輪"
+  },
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "前 20 名中互相驗證挑 5 幀",
+   "J": 68.0,
+   "F": 76.5,
+   "JF": 72.2,
+   "note": "第 17 輪"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "前 20 名中互相驗證挑 5 幀",
+   "J": 54.8,
+   "F": 68.1,
+   "JF": 61.5,
+   "note": "第 17 輪"
+  },
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "穩定度前 10 幀，不驗證",
+   "J": 67.8,
+   "F": 76.3,
+   "JF": 72.0,
+   "note": "第 17 輪對照"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "穩定度前 10 幀，不驗證",
+   "J": 55.7,
+   "F": 67.9,
+   "JF": 61.8,
+   "note": "第 17 輪對照"
+  },
+  {
+   "split": "val",
+   "fold": 0,
+   "variant": "+ 外部 5 張支援圖當傳播來源",
+   "J": 67.8,
+   "F": 76.6,
+   "JF": 72.2,
+   "note": "第 18 輪"
+  },
+  {
+   "split": "val",
+   "fold": 1,
+   "variant": "+ 外部 5 張支援圖當傳播來源",
+   "J": 55.7,
+   "F": 68.2,
+   "JF": 61.9,
+   "note": "第 18 輪"
+  },
+  {
+   "split": "test",
+   "fold": 0,
+   "variant": "VSS + 傳播融合 w=0.7",
+   "J": 54.7,
+   "note": "第 15 輪；4 fold 平均 J 63.3 / F 72.4"
+  },
+  {
+   "split": "test",
+   "fold": 1,
+   "variant": "VSS + 傳播融合 w=0.7",
+   "J": 66.5,
+   "note": "第 15 輪；4 fold 平均 J 63.3 / F 72.4"
+  },
+  {
+   "split": "test",
+   "fold": 2,
+   "variant": "VSS + 傳播融合 w=0.7",
+   "J": 65.3,
+   "note": "第 15 輪；4 fold 平均 J 63.3 / F 72.4"
+  },
+  {
+   "split": "test",
+   "fold": 3,
+   "variant": "VSS + 傳播融合 w=0.7",
+   "J": 66.6,
+   "note": "第 15 輪；4 fold 平均 J 63.3 / F 72.4"
+  },
+  {
+   "split": "test",
+   "fold": 0,
+   "variant": "只用傳播 w=1（最終方法）",
+   "J": 55.0,
+   "F": 64.9,
+   "JF": 59.9,
+   "note": "第 15 輪；4 fold 平均 J 63.9 / F 72.5"
+  },
+  {
+   "split": "test",
+   "fold": 1,
+   "variant": "只用傳播 w=1（最終方法）",
+   "J": 67.3,
+   "F": 73.4,
+   "JF": 70.3,
+   "note": "第 15 輪；4 fold 平均 J 63.9 / F 72.5"
+  },
+  {
+   "split": "test",
+   "fold": 2,
+   "variant": "只用傳播 w=1（最終方法）",
+   "J": 66.1,
+   "F": 76.0,
+   "JF": 71.1,
+   "note": "第 15 輪；4 fold 平均 J 63.9 / F 72.5"
+  },
+  {
+   "split": "test",
+   "fold": 3,
+   "variant": "只用傳播 w=1（最終方法）",
+   "J": 67.3,
+   "F": 75.5,
+   "JF": 71.4,
+   "note": "第 15 輪；4 fold 平均 J 63.9 / F 72.5"
+  }
+ ]
+}

@@ -11,7 +11,10 @@ import pycocotools.mask as mask_util
 
 
 class DatasetLVIS(Dataset):
-    def __init__(self, datapath: str, fold: int, shot: int):
+    def __init__(self, datapath: str, fold: int, shot: int, split: str = 'val'):
+        # split='trn' (ours, tuning only): lvis_train.pkl restricted to classes that
+        # are NOT test classes of this fold -> no overlap with the test episodes.
+        self.split = split
         self.fold = fold
         self.nfolds = 10
         self.benchmark = 'lvis'
@@ -55,6 +58,12 @@ class DatasetLVIS(Dataset):
         else:
             class_ids = [val_cat_ids[self.nfolds * v] for v in range(nclass_per_fold)]
 
+        if self.split == 'trn':
+            with open(os.path.join(self.anno_path, 'lvis_train.pkl'), 'rb') as f:
+                trn_anno = pickle.load(f)
+            test_cls = set(class_ids)
+            class_ids = [c for c in trn_anno.keys() if c not in test_cls and len(trn_anno[c]) > self.shot]
+            return len(class_ids), class_ids, trn_anno
         return nclass, class_ids, val_anno
 
     def build_img_metadata(self) -> list:
@@ -135,5 +144,6 @@ class DatasetLVIS(Dataset):
 
 
 def build(args) -> DatasetLVIS:
-    dataset = DatasetLVIS(datapath=args.data_root, fold=args.fold, shot=args.shots)
+    dataset = DatasetLVIS(datapath=args.data_root, fold=args.fold, shot=args.shots,
+                          split=getattr(args, 'coco_split', 'val'))
     return dataset

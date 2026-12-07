@@ -1,0 +1,370 @@
+[
+ {
+  "fold": 3,
+  "key": "115/2249_DaeGaqASjeY",
+  "class": "screen_or_television",
+  "frames": 60,
+  "J_orig": 22.2,
+  "J_per_frame": 25.0,
+  "J_final": 93.5,
+  "trusted_frames": [
+   "00000093.jpg",
+   "00000097.jpg",
+   "00000104.jpg",
+   "00000100.jpg",
+   "00000101.jpg"
+  ],
+  "support": [
+   "1167_DLLNjnCJbTQ/00000330",
+   "2283_aoYJ1obEkKs/00001037",
+   "1375_XFTNhsglBIc/00004205",
+   "361_DClvvVQxCa4/00000188",
+   "437_-bUZU7-Mbjs/00000128"
+  ]
+ },
+ {
+  "fold": 1,
+  "key": "49/2250_DaiD6f5MaTo",
+  "class": "car",
+  "frames": 60,
+  "J_orig": 17.6,
+  "J_per_frame": 57.2,
+  "J_final": 71.1,
+  "trusted_frames": [
+   "00000333.jpg",
+   "00000332.jpg",
+   "00000322.jpg",
+   "00000336.jpg",
+   "00000335.jpg"
+  ],
+  "support": [
+   "154_6-pyJNd1h3I/00000195",
+   "2206_1g5FzroqXnQ/00000337",
+   "260_3lutQbIrdO8/00000227",
+   "1102_c00Q1d_Sp6U/00000179",
+   "2205_1eo2-7k_Wds/00000170"
+  ]
+ },
+ {
+  "fold": 0,
+  "key": "57/1604_YjUwjZgfF6s",
+  "class": "airplane",
+  "frames": 45,
+  "J_orig": 33.2,
+  "J_per_frame": 71.4,
+  "J_final": 78.6,
+  "trusted_frames": [
+   "00000367.jpg",
+   "00000370.jpg",
+   "00000358.jpg",
+   "00000348.jpg",
+   "00000372.jpg"
+  ],
+  "support": [
+   "2278__h5Riifwwks/00000216",
+   "2269_IpOBwbwg7-s/00000154",
+   "1191_g9PMoi6Y7ok/00000293",
+   "2218_3xpH6BQyWwk/00000750",
+   "2202_1GDAnA4hAqQ/00000916"
+  ]
+ },
+ {
+  "fold": 0,
+  "key": "111/2360_umdlxHU96J4",
+  "class": "book",
+  "frames": 45,
+  "J_orig": 88.4,
+  "J_per_frame": 81.3,
+  "J_final": 21.3,
+  "trusted_frames": [
+   "00000041.jpg",
+   "00000033.jpg",
+   "00000049.jpg",
+   "00000043.jpg",
+   "00000038.jpg"
+  ],
+  "support": [
+   "2252_EHd-MeRlEKY/00000194",
+   "513_eVJ2zX059Mo/00001385",
+   "1414__1XP47lR43s/00000543",
+   "1367_lKjII12eZ5g/00002056",
+   "143_4VYUTM1pQBc/00001236"
+  ]
+ },
+ {
+  "fold": 1,
+  "key": "91/215_ehQb3zQkUIc",
+  "class": "chair_or_seat",
+  "frames": 45,
+  "J_orig": 77.5,
+  "J_per_frame": 62.1,
+  "J_final": 12.4,
+  "trusted_frames": [
+   "00000267.jpg",
+   "00000257.jpg",
+   "00000266.jpg",
+   "00000232.jpg",
+   "00000229.jpg"
+  ],
+  "support": [
+   "1984_Km3UEW34R_Q/00001499",
+   "246_TRITURnylYA/00000458",
+   "972_DWyYNsbN41w/00001973",
+   "695_sU2Rpa2jKzA/00000072",
+   "1375_XFTNhsglBIc/00004188"
+  ]
+ },
+ {
+  "fold": 3,
+  "key": "115/2252_EHd-MeRlEKY",
+  "class": "screen_or_television",
+  "frames": 60,
+  "J_orig": 70.6,
+  "J_per_frame": 45.7,
+  "J_final": 9.3,
+  "trusted_frames": [
+   "00000196.jpg",
+   "00000162.jpg",
+   "00000148.jpg",
+   "00000153.jpg",
+   "00000185.jpg"
+  ],
+  "support": [
+   "2294_eTLiN427CdU/00000129",
+   "2170_eGXbCUXAKYs/00001972",
+   "1167_DLLNjnCJbTQ/00000295",
+   "1375_XFTNhsglBIc/00004196",
+   "356_XHpV6mWlQuQ/00004594"
+  ]
+ },
+ {
+  "fold": 0,
+  "key": "55/506_XmnmK7k8TkY",
+  "class": "ship_or_boat",
+  "frames": 136,
+  "J_orig": 3.7,
+  "J_per_frame": 38.5,
+  "J_final": 67.5,
+  "trusted_frames": [
+   "00000376.jpg",
+   "00000304.jpg",
+   "00000373.jpg",
+   "00000322.jpg",
+   "00000361.jpg"
+  ],
+  "support": [
+   "1678__qxxSOgqMpc/00002660",
+   "439_vKH9JEdZREc/00000069",
+   "559_22zu5upqXso/00000034",
+   "831_LyfG0y8J4OM/00000773",
+   "887_5uI8oVt4BIc/00000858"
+  ]
+ },
+ {
+  "fold": 2,
+  "key": "63/2312_R3mhAhexxyY",
+  "class": "dog",
+  "frames": 75,
+  "J_orig": 22.3,
+  "J_per_frame": 21.8,
+  "J_final": 87.4,
+  "trusted_frames": [
+   "00000156.jpg",
+   "00000157.jpg",
+   "00000142.jpg",
+   "00000143.jpg",
+   "00000149.jpg"
+  ],
+  "support": [
+   "1363_QwwaDqYgOYo/00002470",
+   "1249_1kgmfPClsZc/00000533",
+   "1931_LaS9diS8990/00002595",
+   "290_Z_kqp5Yt6HI/00000042",
+   "772_T1VRSMQCqRU/00002942"
+  ]
+ },
+ {
+  "fold": 2,
+  "key": "90/2311_QwvA2VhVNRo",
+  "class": "table_or_desk",
+  "frames": 60,
+  "J_orig": 22.8,
+  "J_per_frame": 40.9,
+  "J_final": 73.6,
+  "trusted_frames": [
+   "00000343.jpg",
+   "00000360.jpg",
+   "00000371.jpg",
+   "00000326.jpg",
+   "00000353.jpg"
+  ],
+  "support": [
+   "1013_gyBXqmh4VBo/00000716",
+   "1177_DOHip1C_jMU/00000148",
+   "932_S5V7ORzrH3g/00000421",
+   "2128_UnFp2KUobSU/00001566",
+   "2271__5dMMZFgaN4/00004443"
+  ]
+ },
+ {
+  "fold": 0,
+  "key": "85/1356_ISS4MOFdZJo",
+  "class": "bottle_or_cup",
+  "frames": 45,
+  "J_orig": 68.5,
+  "J_per_frame": 71.3,
+  "J_final": 0.0,
+  "trusted_frames": [
+   "00001965.jpg",
+   "00001967.jpg",
+   "00001962.jpg",
+   "00001968.jpg",
+   "00001970.jpg"
+  ],
+  "support": [
+   "2382_zJyEES_KMUQ/00001708",
+   "198_b8euyKNT2wY/00000307",
+   "1375_XFTNhsglBIc/00004226",
+   "1330_WjOJ6iOEkAU/00000156",
+   "1275_ARcg-EyKWrA/00000200"
+  ]
+ },
+ {
+  "fold": 2,
+  "key": "61/122_YPanRXHVrnA",
+  "class": "person",
+  "frames": 136,
+  "J_orig": 57.9,
+  "J_per_frame": 82.0,
+  "J_final": 95.1,
+  "trusted_frames": [
+   "00005850.jpg",
+   "00005845.jpg",
+   "00005826.jpg",
+   "00005844.jpg",
+   "00005823.jpg"
+  ],
+  "support": [
+   "309_eqkqEkjLJ-A/00000109",
+   "2335_YGVFUszxEag/00000189",
+   "772_T1VRSMQCqRU/00002933",
+   "958__CDGCdwmlr0/00005164",
+   "1202_hdkz6av8Sxc/00001515"
+  ]
+ },
+ {
+  "fold": 2,
+  "key": "53/1931_LaS9diS8990",
+  "class": "motorcycle",
+  "frames": 45,
+  "J_orig": 93.8,
+  "J_per_frame": 93.9,
+  "J_final": 95.8,
+  "trusted_frames": [
+   "00002583.jpg",
+   "00002595.jpg",
+   "00002557.jpg",
+   "00002594.jpg",
+   "00002590.jpg"
+  ],
+  "support": [
+   "2289_cnZjjNYsrtw/00000077",
+   "2205_1eo2-7k_Wds/00000225",
+   "1039_QZROp4t0doU/00000036",
+   "794_701d4x0AN9E/00000199",
+   "2258_Gbwtw751iwM/00001863"
+  ]
+ },
+ {
+  "fold": 1,
+  "key": "50/2373_y1irKODFDGo",
+  "class": "bus",
+  "frames": 60,
+  "J_orig": 93.5,
+  "J_per_frame": 93.6,
+  "J_final": 95.8,
+  "trusted_frames": [
+   "00000463.jpg",
+   "00000479.jpg",
+   "00000481.jpg",
+   "00000465.jpg",
+   "00000477.jpg"
+  ],
+  "support": [
+   "605_AymiAkCRAFM/00000390",
+   "2289_cnZjjNYsrtw/00000019",
+   "2381_zHtCNhABlLw/00000025",
+   "2341_ZvLKbhXqEKw/00000735",
+   "2083_T_0--qNxA7U/00001209"
+  ]
+ },
+ {
+  "fold": 3,
+  "key": "115/356_XHpV6mWlQuQ",
+  "class": "screen_or_television",
+  "frames": 45,
+  "J_orig": 0.0,
+  "J_per_frame": 0.0,
+  "J_final": 0.0,
+  "trusted_frames": [
+   "00004623.jpg",
+   "00004605.jpg",
+   "00004618.jpg",
+   "00004610.jpg",
+   "00004606.jpg"
+  ],
+  "support": [
+   "2170_eGXbCUXAKYs/00001979",
+   "950_OgypP-5jWJ4/00000264",
+   "198_b8euyKNT2wY/00000332",
+   "2252_EHd-MeRlEKY/00000165",
+   "2271__5dMMZFgaN4/00004470"
+  ]
+ },
+ {
+  "fold": 2,
+  "key": "90/1304_cdOOn-olj6Q",
+  "class": "table_or_desk",
+  "frames": 46,
+  "J_orig": 3.6,
+  "J_per_frame": 7.2,
+  "J_final": 0.5,
+  "trusted_frames": [
+   "00000945.jpg",
+   "00000942.jpg",
+   "00000962.jpg",
+   "00000961.jpg",
+   "00000947.jpg"
+  ],
+  "support": [
+   "143_4VYUTM1pQBc/00001214",
+   "950_OgypP-5jWJ4/00000217",
+   "2243_C1NWaN8pE-Q/00000708",
+   "1249_1kgmfPClsZc/00000555",
+   "2303_hzYaY23ijn0/00000327"
+  ]
+ },
+ {
+  "fold": 1,
+  "key": "49/2226_6qN1yGhh2oM",
+  "class": "car",
+  "frames": 45,
+  "J_orig": 1.2,
+  "J_per_frame": 1.2,
+  "J_final": 0.8,
+  "trusted_frames": [
+   "00000102.jpg",
+   "00000100.jpg",
+   "00000106.jpg",
+   "00000105.jpg",
+   "00000097.jpg"
+  ],
+  "support": [
+   "869_iQcp5DqFgVw/00000140",
+   "633_nDt-MoHTzN4/00000034",
+   "1372_4n-UrApAvho/00003538",
+   "60_dpztQl4KzTw/00003167",
+   "2381_zHtCNhABlLw/00000065"
+  ]
+ }
+]

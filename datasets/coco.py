@@ -11,8 +11,10 @@ from os.path import join
 
 
 class DatasetCOCO(Dataset):
-    def __init__(self, datapath: str, fold: int, shot: int):
-        self.split = 'val'
+    def __init__(self, datapath: str, fold: int, shot: int, split: str = 'val'):
+        # split='trn' (ours): train2014 images of the 60 base classes of this
+        # fold -- disjoint from the val episodes, used only for tuning.
+        self.split = split
         self.fold = fold
         self.nfolds = 4
         self.nclass = 80
@@ -24,6 +26,8 @@ class DatasetCOCO(Dataset):
 
         self.class_ids = self.build_class_ids()
         self.img_metadata_classwise = self.build_img_metadata_classwise()
+        if self.split == 'trn':
+            self.class_ids = sorted(k for k, v in self.img_metadata_classwise.items() if len(v) > 1)
         self.img_metadata = self.build_img_metadata()
             
     def __len__(self) -> int:
@@ -106,5 +110,6 @@ class DatasetCOCO(Dataset):
 
 
 def build(args) -> DatasetCOCO:
-    dataset = DatasetCOCO(datapath=args.data_root, fold=args.fold, shot=args.shots)
+    dataset = DatasetCOCO(datapath=args.data_root, fold=args.fold, shot=args.shots,
+                          split=getattr(args, 'coco_split', 'val'))
     return dataset

@@ -36,7 +36,10 @@ def build_insid3(
     crf_size: int = 640,
     resize_to_orig_size: bool = True,
     device: str = "cuda",
+    **ext_kwargs,
 ):
+    """ext_kwargs: project extensions (cluster_method, fast_ops, kshot_proto,
+    kshot_backward, profile); see models/insid3.py."""
     encoder = _build_encoder(model_size)
     model = INSID3(
         encoder=encoder,
@@ -48,6 +51,7 @@ def build_insid3(
         crf_size=crf_size,
         resize_to_orig_size=resize_to_orig_size,
         device=device,
+        **ext_kwargs,
     )
     for param in model.parameters():
         param.requires_grad = False
@@ -61,8 +65,36 @@ def build_insid3_from_args(args):
         svd_components=int(args.svd_comps),
         tau=args.tau,
         merge_threshold=args.merge_thresh,
-        mask_refiner='crf' if getattr(args, 'crf_mask_refinement', False) else 'bilinear',
+        mask_refiner=('pamr' if getattr(args, 'pamr', False) else
+                      'crf' if getattr(args, 'crf_mask_refinement', False) else 'bilinear'),
         crf_size=args.crf_size,
         resize_to_orig_size=False,
         device=args.device,
+        cluster_method=getattr(args, 'cluster_method', 'dense'),
+        fast_ops=getattr(args, 'fast_ops', False),
+        kshot_proto=getattr(args, 'kshot_proto', 'mean'),
+        kshot_backward=getattr(args, 'kshot_backward', 'vote'),
+        profile=getattr(args, 'profile', False),
+        tta_flip=getattr(args, 'tta_flip', False),
+        feat_layers=getattr(args, 'feat_layers', None),
+        self_support=getattr(args, 'self_support', 0.0),
+        self_support_iters=getattr(args, 'self_support_iters', 1),
+        bg_reject=getattr(args, 'bg_reject', -1.0),
+        tau_ensemble=getattr(args, 'tau_ensemble', None),
+        tau_select=getattr(args, 'tau_select', None),
+        tau_stab_q=getattr(args, 'tau_stab_q', 0.95),
+        intra_prop_w=getattr(args, 'intra_prop_w', 0.0),
+        split_sep=getattr(args, 'split_sep', None),
+        split_dsim=getattr(args, 'split_dsim', 0.15),
+        ss_erode=getattr(args, 'ss_erode', 0),
+        adaptive_rho=getattr(args, 'adaptive_rho', 0.0),
+        adaptive_tau=getattr(args, 'adaptive_tau', 0.75),
+        seed_mode=getattr(args, 'seed_mode', 'proto'),
+        ss_weighted=getattr(args, 'ss_weighted', False),
+        ss_min_patches=getattr(args, 'ss_min_patches', 0),
+        ss_max_growth=getattr(args, 'ss_max_growth', 0.0),
+        ss_intra=getattr(args, 'ss_intra', False),
+        ss_ref_min=getattr(args, 'ss_ref_min', None),
+        ss_area0=getattr(args, 'ss_area0', 0.0),
+        ss_max_ref_drop=getattr(args, 'ss_max_ref_drop', None),
     )

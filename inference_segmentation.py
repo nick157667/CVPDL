@@ -56,13 +56,21 @@ def main(args: argparse.Namespace) -> float:
 def evaluate(args: argparse.Namespace, model: torch.nn.Module, log_file: str) -> float:
     # ──────── Dataset and loader setup ────────
     ds = build_dataset(args.dataset, args=args)
-    loader = DataLoader(ds, batch_size=1, shuffle=False, num_workers=args.num_workers,
+    # With --max-episodes, iterate only over the first N indices so the loader
+    # never fetches (and samples images for) episode N+1. Same episodes as before.
+    from torch.utils.data import Subset
+    src = ds if args.max_episodes <= 0 else Subset(ds, range(min(args.max_episodes, len(ds))))
+    loader = DataLoader(src, batch_size=1, shuffle=False, num_workers=args.num_workers,
                         collate_fn=lambda x: x[0])
     meter = AverageMeter(args.dataset, ds.class_ids, device=args.device)
 
     # ──────── Evaluation loop ────────
-    pbar = tqdm(loader, ncols=80)
+    timings, latencies = {}, []
+    n_eval = len(ds) if args.max_episodes <= 0 else min(args.max_episodes, len(ds))
+    pbar = tqdm(loader, ncols=80, total=n_eval)
     for idx, batch in enumerate(pbar):
+        if idx >= n_eval:
+            break
 
         ref_imgs = batch['ref_imgs']    # list of PIL Images
         ref_masks = batch['ref_masks']  # list of tensors
@@ -75,7 +83,16 @@ def evaluate(args: argparse.Namespace, model: torch.nn.Module, log_file: str) ->
         # Set target
         model.set_target(tgt_img)
         # Segment
+        if args.device.startswith('cuda'):
+            torch.cuda.synchronize()
+        t0 = time.perf_counter()
         pred_mask = model.segment()
+        if args.device.startswith('cuda'):
+            torch.cuda.synchronize()
+        if idx >= 5:  # skip warm-up
+            latencies.append(1000 * (time.perf_counter() - t0))
+            for k, v in model.last_timing.items():
+                timings.setdefault(k, []).append(v)
 
         tgt_mask = F.interpolate(
             tgt_mask.unsqueeze(0).unsqueeze(0).float(),
@@ -95,9 +112,18 @@ def evaluate(args: argparse.Namespace, model: torch.nn.Module, log_file: str) ->
     # ──────── Final results ────────
     miou = meter.compute_iou()[0].item()
     out_str = f'mIoU = {miou:.1f}'
+    lat = float(np.mean(latencies)) if latencies else float('nan')
+    out_str += f'\nlatency = {lat:.1f} ms/episode'
+    stage = {k: float(np.mean(v)) for k, v in timings.items()}
+    if stage:
+        out_str += '\nstages(ms): ' + ', '.join(f'{k}={v:.1f}' for k, v in stage.items())
     print(out_str)
     with open(log_file, 'a') as fp:
         fp.write(out_str + '\n')
+    import json
+    with open(join(args.output_dir, 'result.json'), 'w') as fp:
+        json.dump({'args': vars(args), 'miou': miou, 'episodes': n_eval,
+                   'latency_ms': lat, 'stages_ms': stage}, fp, indent=1)
     return miou
 
 

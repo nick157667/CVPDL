@@ -10,6 +10,7 @@ from .suim import build as build_suim
 from .isaid import build as build_isaid
 from .permis import build as build_permis
 from .spair import build as build_spair
+from .extra import build_pascal5i, build_fss1000, build_deepglobe, build_perseg, build_kvasir
 
 _BUILDERS = {
     'coco': build_coco,
@@ -22,6 +23,12 @@ _BUILDERS = {
     'isaid': build_isaid,
     'permis': build_permis,
     'spair': build_spair,
+    # extra benchmarks not used in the paper (datasets/extra.py)
+    'pascal5i': build_pascal5i,
+    'fss1000': build_fss1000,
+    'deepglobe': build_deepglobe,
+    'perseg': build_perseg,
+    'kvasir': build_kvasir,
 }
 
 
