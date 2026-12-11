@@ -185,6 +185,11 @@ def get_args_parser() -> argparse.ArgumentParser:
         help="Erode the first prediction by this many patches before building the self-support prototype (ours)",
     )
     parser.add_argument(
+        "--basis-eval",
+        action="store_true",
+        help="Build the positional (debiasing) basis with the encoder in eval mode, so RoPE coordinate augmentation is off and the basis no longer depends on the seed (fix; default = official behaviour)",
+    )
+    parser.add_argument(
         "--tau-ensemble",
         default=None,
         type=float,

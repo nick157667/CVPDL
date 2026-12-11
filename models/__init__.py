@@ -81,6 +81,7 @@ def build_insid3_from_args(args):
         self_support_iters=getattr(args, 'self_support_iters', 1),
         bg_reject=getattr(args, 'bg_reject', -1.0),
         tau_ensemble=getattr(args, 'tau_ensemble', None),
+        basis_eval=getattr(args, 'basis_eval', False),
         tau_select=getattr(args, 'tau_select', None),
         tau_stab_q=getattr(args, 'tau_stab_q', 0.95),
         intra_prop_w=getattr(args, 'intra_prop_w', 0.0),

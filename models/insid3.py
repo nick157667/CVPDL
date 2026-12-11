@@ -113,6 +113,7 @@ class INSID3(nn.Module):
         cmn_alpha: float = 0.0,
         split_sep: float | None = None,
         split_dsim: float = 0.15,
+        basis_eval: bool = False,
     ):
         super().__init__()
         self.encoder = encoder
@@ -165,7 +166,17 @@ class INSID3(nn.Module):
         self._intra_override = None
         self.last_timing = {}
 
+        # The official code builds the positional basis while the encoder is still in train mode.
+        # DINOv3's RoPE then applies its random coordinate augmentation (shift/jitter/rescale,
+        # dinov3/layers/rope_position_encoding.py), so the basis depends on the random seed.
+        # basis_eval=True builds it in eval mode (deterministic). Default False = official behaviour.
+        self.basis_eval = basis_eval
+        if basis_eval:
+            was_training = self.encoder.training
+            self.encoder.eval()
         self.positional_basis = self._build_positional_basis(self.device)
+        if basis_eval:
+            self.encoder.train(was_training)
 
         if mask_refiner == 'crf':
             self._crf_size = (self.crf_size, self.crf_size)
