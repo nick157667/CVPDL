@@ -39,12 +39,9 @@
 
 ## 執行單張參考圖分割
 
-最新程式在 [experiments/local-matching-one-frame](https://github.com/nick157667/CVPDL/tree/experiments/local-matching-one-frame)。依[環境安裝說明](README_original.md)和[資料指南](dataset.md)準備 DINOv3 ViT-L/16、資料集與 CRF。以下在同一個 COCO fold 比較四種設定。
+程式已合併進 `main`。依[環境安裝說明](README_original.md)和[資料指南](dataset.md)準備 DINOv3 ViT-L/16、資料集與 CRF。以下在同一個 COCO fold 比較四種設定。
 
 ```bash
-git fetch origin
-git switch experiments/local-matching-one-frame
-
 # Bash，從 repo 根目錄執行
 common=(--dataset coco --fold 0 --seed 0 --shots 1 --crf-mask-refinement --num-workers 0)
 ss=(--self-support 0.5 --ss-max-ref-drop 0.1)
@@ -54,7 +51,7 @@ python inference_segmentation.py "${common[@]}" "${ss[@]}" --tau-ensemble 0.5 0.
 python inference_segmentation.py "${common[@]}" --cycle-semantic --exp-name cycle-semantic
 ```
 
-`--cycle-semantic` 已內建 SS、Leak Gate、MG 和局部匹配。單獨的 `--local-matching` 會直接用局部投票取代分群，兩個選項互斥。完整評估來自獨立實驗程式，分支版已做抽樣核對。[實作細節與核對範圍](https://github.com/nick157667/CVPDL/blob/experiments/local-matching-one-frame/docs/cycle_semantic.md)
+`--cycle-semantic` 已內建 SS、Leak Gate、MG 和局部匹配。單獨的 `--local-matching` 會直接用局部投票取代分群，兩個選項互斥。完整評估來自獨立實驗程式，分支版已做抽樣核對。[實作細節與核對範圍](docs/cycle_semantic.md)
 
 ## 影片延伸
 
@@ -67,7 +64,9 @@ python inference_segmentation.py "${common[@]}" --cycle-semantic --exp-name cycl
 | MiniVSPW | 56.9 / 65.2 | 63.9 / 72.5 |
 | YouTube-VIS 2021 自訂四折 | 71.2 / 75.0 | 75.3 / 79.9 |
 
-**代表幀選擇**　若能多標一幀，系統會推薦前景外觀與全片最相似的影格，再把修正結果傳給其他幀。在 YouTube-VIS 2021 的 16 部影片、三組參考圖上，用真實遮罩模擬標註，排除該幀後平均 J&F 提升 6.38 點。隨機多標一幀也提升 5.19 點，兩者都包含人工標註的收益。[選幀指令、配對比較與限制](https://github.com/nick157667/CVPDL/blob/experiments/local-matching-one-frame/results/local_one_frame/README.md)
+**代表幀選擇**　若能多標一幀，系統會推薦前景外觀與全片最相似的影格，再把修正結果傳給其他幀。在 YouTube-VIS 2021 的 16 部影片、三組參考圖上，用真實遮罩模擬標註，排除該幀後平均 J&F 提升 6.38 點。隨機多標一幀也提升 5.19 點，兩者都包含人工標註的收益。[選幀指令、配對比較與限制](results/local_one_frame/README.md)
+
+**反向比對分數與多張參考圖**　挑可信影格時，除了分群穩定度，再加入「把預測投回參考圖」的分數（`--back-score`、`--score stab_back`，預設關閉）；cycle-semantic 也支援多張參考圖，並另測了 cycle-semantic 加圖內傳播的完整測試集。[說明](README_video_back_score.md) · [詳細數據](docs/multi_reference_and_back_score.md)
 
 ## 來源與引用
 

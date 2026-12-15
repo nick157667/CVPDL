@@ -18,6 +18,8 @@ reproduced exactly unless enabled:
   * bw_csls_k=k             [round 19] hubness-corrected (CSLS) backward matching
   * bw_knn=k, bw_temp=t     [round 19] k-NN label-fusion vote in backward matching
   * cmn_alpha=a             [round 22] per-image feature mean normalisation (speech CMN)
+  * back_score=True         [video] last_back = soft IoU of the prediction projected back onto
+                            the reference masks (quality score, used with tau_select)
   * split_sep=s, split_dsim=d [round 25] split test on the final mask (statistics: X-means)
                             before cross-image matching
   * self.last_timing        per-stage wall-clock timings (ms) of the last call
@@ -113,8 +115,24 @@ class INSID3(nn.Module):
         cmn_alpha: float = 0.0,
         split_sep: float | None = None,
         split_dsim: float = 0.15,
+        basis_eval: bool = False,
+        local_matching: bool = False,
+        cycle_semantic: bool = False,
+        back_score: bool = False,
     ):
         super().__init__()
+        self.cycle_semantic = cycle_semantic
+        if cycle_semantic:
+            if local_matching or tau_select or adaptive_rho > 0:
+                raise ValueError("Cycle-semantic requires MG. Disable local-only and adaptive tau modes.")
+            cuts = [0.5, 0.6, 0.7, 0.8]
+            if tau_ensemble and list(tau_ensemble) != cuts:
+                raise ValueError("Cycle-semantic uses tau cuts 0.5, 0.6, 0.7, 0.8.")
+            if self_support not in (0.0, 0.5) or ss_max_ref_drop not in (None, 0.1) or self_support_iters != 1:
+                raise ValueError("Cycle-semantic uses one SS step (0.5) and a leak gate (0.1).")
+            tau_ensemble, self_support, ss_max_ref_drop = cuts, 0.5, 0.1
+        self.local_matching = local_matching
+        self.back_score = back_score   # [Ours, video] also store last_back (see tau_select branch)
         self.encoder = encoder
         self.device = device
         self.image_size = image_size
@@ -165,7 +183,17 @@ class INSID3(nn.Module):
         self._intra_override = None
         self.last_timing = {}
 
+        # The official code builds the positional basis while the encoder is still in train mode.
+        # DINOv3's RoPE then applies its random coordinate augmentation (shift/jitter/rescale,
+        # dinov3/layers/rope_position_encoding.py), so the basis depends on the random seed.
+        # basis_eval=True builds it in eval mode (deterministic). Default False = official behaviour.
+        self.basis_eval = basis_eval
+        if basis_eval:
+            was_training = self.encoder.training
+            self.encoder.eval()
         self.positional_basis = self._build_positional_basis(self.device)
+        if basis_eval:
+            self.encoder.train(was_training)
 
         if mask_refiner == 'crf':
             self._crf_size = (self.crf_size, self.crf_size)
@@ -346,6 +374,18 @@ class INSID3(nn.Module):
             self.last_timing = timer.t
             return out
 
+        if self.local_matching:
+            if S != 1:
+                raise ValueError("Local matching expects exactly one reference.")
+            from .local_matching import local_mask
+            foreground = downsample_mask(ref_masks[:1], h, w).reshape(h, w)
+            local = local_mask(feat_refs_deb[0, 0], feat_tgt_deb[0], foreground)
+            if local is not None:
+                timer.lap('local_matching')
+                out = self._finalize_mask(local, tgt_image)
+                self.last_timing = timer.t
+                return out
+
         # Fine-grained clustering
         feat_tgt_flat = feat_tgt[0].reshape(C, -1).permute(1, 0)
         if self.adaptive_rho > 0:
@@ -404,6 +444,15 @@ class INSID3(nn.Module):
             pick = max(ok) if ok else min(range(len(taus)), key=lambda i: abs(taus[i] - self.tau))
             self.last_tau = taus[pick]
             self.last_stab = sum(stab) / len(stab)   # [Ours] stability as a quality score of this prediction
+            if self.back_score:
+                # [Ours, video] second quality score: project the predicted mask back onto the references
+                # (attention, as in cycle-semantic) and measure the soft IoU with their KNOWN masks. Stability
+                # only says that the cuts agree with each other, not that they agree with the references.
+                from .local_matching import back_projection_iou
+                foreground = torch.stack([downsample_mask(ref_masks[s:s+1], h, w).reshape(h, w) for s in range(S)])
+                query = F.normalize(feat_tgt_deb[0].float().flatten(1).T, dim=1)
+                refs = F.normalize(feat_refs_deb[0].float(), dim=1)
+                self.last_back = float(back_projection_iou(refs, query, foreground, preds[pick][None]).mean())
             timer.lap('clustering')
             out = self._finalize_mask(preds[pick], tgt_image)
             timer.lap('finalize')
@@ -414,14 +463,25 @@ class INSID3(nn.Module):
             # per-cut aggregation, pixel-wise majority vote.
             feat_tgt_deb_flat = feat_tgt_deb[0].reshape(C, -1).permute(1, 0)
             votes = torch.zeros(h, w, device=feat_tgt.device)
+            # Match the evaluation branch's per-cluster means for the new preset; with fast_ops the same
+            # means are computed in one scatter (checked pixel-identical, about 100x faster here).
+            prototypes = compute_cluster_prototypes if self.cycle_semantic and not self.fast_ops else compute_cluster_prototypes_fast
             for labels in scipy_multi_cut(feat_tgt_flat, self.tau_ensemble):
                 cl = labels.reshape(h, w)
                 Kc = int(cl.max().item()) + 1
-                cp = compute_cluster_prototypes_fast(feat_tgt_deb_flat, labels, Kc)
+                cp = prototypes(feat_tgt_deb_flat, labels, Kc)
                 votes += self._aggregate_with_support(
                     candidate_mask, cl, cp, Kc, ref_prototype, feat_tgt, feat_tgt_deb, h, w).float()
             pred_mask = votes > len(self.tau_ensemble) / 2
             timer.lap('clustering')
+            if self.cycle_semantic:
+                from .local_matching import cycle_semantic_mask
+
+                foreground = torch.stack([downsample_mask(ref_masks[s:s+1], h, w).reshape(h, w) for s in range(S)])
+                pred_mask = cycle_semantic_mask(
+                    feat_refs_deb[0], feat_tgt_deb[0], foreground, pred_mask
+                )
+                timer.lap('cycle_semantic')
             out = self._finalize_mask(pred_mask, tgt_image)
             timer.lap('finalize')
             self.last_timing = timer.t
@@ -490,8 +550,10 @@ class INSID3(nn.Module):
             mixed = F.normalize((1 - beta) * ref_prototype + beta * tgt_proto, dim=0)
             if self.ss_intra:
                 self._intra_override = F.normalize(feat_tgt[0][:, support].float().mean(dim=1), dim=0)
+            # The evaluated MG variant includes the first prediction in its SS candidate set.
+            ss_candidates = candidate_mask | pred_mask if self.cycle_semantic else candidate_mask
             new_mask = self._seed_and_aggregate(
-                candidate_mask, cluster_labels, cluster_protos, K,
+                ss_candidates, cluster_labels, cluster_protos, K,
                 mixed, feat_tgt, feat_tgt_deb, h, w
             )
             self._intra_override = None

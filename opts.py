@@ -14,6 +14,15 @@ def get_args_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser("INSID3 inference", add_help=False)
 
     # Model
+    matching = parser.add_mutually_exclusive_group()
+    matching.add_argument(
+        "--cycle-semantic", action="store_true",
+        help="SS + leak gate + four-cut MG, then cycle selection and semantic refinement (one or more references)",
+    )
+    matching.add_argument(
+        "--local-matching", action="store_true",
+        help="1-shot local foreground/background voting instead of cluster aggregation and SS",
+    )
     parser.add_argument(
         "--model-size",
         default="large",
@@ -183,6 +192,11 @@ def get_args_parser() -> argparse.ArgumentParser:
         default=0,
         type=int,
         help="Erode the first prediction by this many patches before building the self-support prototype (ours)",
+    )
+    parser.add_argument(
+        "--basis-eval",
+        action="store_true",
+        help="Build the positional (debiasing) basis with the encoder in eval mode, so RoPE coordinate augmentation is off and the basis no longer depends on the seed (fix; default = official behaviour)",
     )
     parser.add_argument(
         "--tau-ensemble",
