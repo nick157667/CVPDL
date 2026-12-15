@@ -1,5 +1,7 @@
 # 單張參考圖分割實驗｜2026-12-14
 
+[逐題 JSONL 與重算指令](episodes/README.md) · 133,943 題，兩批共 23.66 MB
+
 [回專題首頁](../../README.md) · [方法平均](summary.csv) · [各 seed](seed.csv) · [各 fold](fold.csv)
 
 ## 六個資料集的消融結果
