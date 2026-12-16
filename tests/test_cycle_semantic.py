@@ -1,4 +1,6 @@
 """CPU regression checks with no model downloads."""
+import json
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -21,9 +23,21 @@ class CycleSemanticTests(unittest.TestCase):
         self.assertFalse(base.cycle_semantic)
         self.assertIsNone(base.tau_ensemble)
         self.assertEqual(base.self_support, 0.0)
-        self.assertEqual(preset.tau_ensemble, [0.5, 0.6, 0.7, 0.8])
+        self.assertEqual(preset.tau_ensemble, [0.6, 0.7, 0.8])
         self.assertEqual(preset.self_support, 0.5)
         self.assertAlmostEqual(preset.ss_max_ref_drop, 0.1)
+
+    def test_training_grid_winners(self):
+        from models.local_matching import LOCAL_TEMPERATURE, FUSION_WEIGHT, CYCLE_TEMPERATURE
+        path = Path(__file__).resolve().parents[1] / "results" / "image_development.json"
+        development = json.loads(path.read_text())
+        mg = max(development["mg_grid"], key=lambda row: row["miou"])
+        self.assertEqual(mg["taus"], [0.6, 0.7, 0.8])
+        self.assertEqual(mg["min_votes"], 2)
+        winner = max(development["local_grid"], key=lambda row: row["miou"])
+        self.assertEqual(winner["local_temperature"], LOCAL_TEMPERATURE)
+        self.assertEqual(winner["fusion_weight"], FUSION_WEIGHT)
+        self.assertEqual(winner["cycle_temperature"], CYCLE_TEMPERATURE)
 
     def test_localization_and_odd_grid(self):
         fg = torch.zeros(5, 7, dtype=torch.bool)

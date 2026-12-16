@@ -17,7 +17,7 @@ def get_args_parser() -> argparse.ArgumentParser:
     matching = parser.add_mutually_exclusive_group()
     matching.add_argument(
         "--cycle-semantic", action="store_true",
-        help="SS + leak gate + four-cut MG, then cycle selection and semantic refinement (one or more references)",
+        help="SS + leak gate + two-of-three MG, then cycle selection and semantic refinement (one or more references)",
     )
     matching.add_argument(
         "--local-matching", action="store_true",

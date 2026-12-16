@@ -125,9 +125,9 @@ class INSID3(nn.Module):
         if cycle_semantic:
             if local_matching or tau_select or adaptive_rho > 0:
                 raise ValueError("Cycle-semantic requires MG. Disable local-only and adaptive tau modes.")
-            cuts = [0.5, 0.6, 0.7, 0.8]
+            cuts = [0.6, 0.7, 0.8]
             if tau_ensemble and list(tau_ensemble) != cuts:
-                raise ValueError("Cycle-semantic uses tau cuts 0.5, 0.6, 0.7, 0.8.")
+                raise ValueError("Cycle-semantic uses tau cuts 0.6, 0.7, 0.8.")
             if self_support not in (0.0, 0.5) or ss_max_ref_drop not in (None, 0.1) or self_support_iters != 1:
                 raise ValueError("Cycle-semantic uses one SS step (0.5) and a leak gate (0.1).")
             tau_ensemble, self_support, ss_max_ref_drop = cuts, 0.5, 0.1
@@ -550,10 +550,8 @@ class INSID3(nn.Module):
             mixed = F.normalize((1 - beta) * ref_prototype + beta * tgt_proto, dim=0)
             if self.ss_intra:
                 self._intra_override = F.normalize(feat_tgt[0][:, support].float().mean(dim=1), dim=0)
-            # The evaluated MG variant includes the first prediction in its SS candidate set.
-            ss_candidates = candidate_mask | pred_mask if self.cycle_semantic else candidate_mask
             new_mask = self._seed_and_aggregate(
-                ss_candidates, cluster_labels, cluster_protos, K,
+                candidate_mask, cluster_labels, cluster_protos, K,
                 mixed, feat_tgt, feat_tgt_deb, h, w
             )
             self._intra_override = None

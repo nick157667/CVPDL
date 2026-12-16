@@ -6,6 +6,10 @@ is also accepted and gives exactly the one-shot result.
 import torch
 import torch.nn.functional as F
 
+LOCAL_TEMPERATURE = 0.075
+FUSION_WEIGHT = 2.0
+CYCLE_TEMPERATURE = 0.045
+
 
 def _probability(refs, query, foregrounds, stride):
     """Area-weighted foreground vote from normalized SxCxHxW and HWxC features.
@@ -32,7 +36,7 @@ def _probability(refs, query, foregrounds, stride):
     mass = mass / mass.sum()
     n = sum(len(a) for a in areas[0])
     # Subtract the same constant from both logits for numerical stability.
-    kernel = ((query @ bank.T - 1) / 0.045).exp()
+    kernel = ((query @ bank.T - 1) / LOCAL_TEMPERATURE).exp()
     prob = (kernel[:, :n] @ mass[:n]) / (kernel @ mass).clamp_min(1e-20)
     return prob.reshape(h, w)
 
@@ -55,7 +59,7 @@ def back_projection_iou(refs, query, foregrounds, masks):
     scores = []
     for ref, foreground in zip(refs, foregrounds):
         # Reuse one reference-to-target attention matrix for all masks.
-        attention = (ref.flatten(1).T @ query.T / 0.045).softmax(dim=1)
+        attention = (ref.flatten(1).T @ query.T / CYCLE_TEMPERATURE).softmax(dim=1)
         back = attention @ flat
         truth = foreground.flatten()[:, None].float()
         intersection = (back * truth).sum(0)
@@ -69,7 +73,7 @@ def _cycle_choice(refs, query, foregrounds, mg):
     local, fine, coarse = [
         _probability(refs, query, foregrounds, k).logit(eps=1e-6) for k in (2, 1, 4)
     ]
-    prior = 1.5 * (2 * mg.float() - 1)
+    prior = FUSION_WEIGHT * (2 * mg.float() - 1)
     area_logit = foregrounds.float().mean().logit()
     candidates = [mg, local > 0, local + prior > 0]
     candidates.extend(local + prior - alpha * area_logit > 0 for alpha in (0.25, 0.5, 1.0))

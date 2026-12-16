@@ -1,0 +1,367 @@
+{
+  "seed": 0,
+  "shots": 1,
+  "crf": false,
+  "episodes_per_group": 250,
+  "selection_group": "COCO train fold 0",
+  "mg_grid": [
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 1,
+      "miou": 60.073557054724816
+    },
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 2,
+      "miou": 61.5407819426517
+    },
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 3,
+      "miou": 61.98093304743693
+    },
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 4,
+      "miou": 60.182556735838475
+    },
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "min_votes": 1,
+      "miou": 60.09059478889831
+    },
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "min_votes": 2,
+      "miou": 61.27870355787684
+    },
+    {
+      "taus": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "min_votes": 3,
+      "miou": 60.5186767923304
+    },
+    {
+      "taus": [
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 1,
+      "miou": 61.186447291853575
+    },
+    {
+      "taus": [
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 2,
+      "miou": 62.570201744446365
+    },
+    {
+      "taus": [
+        0.6,
+        0.7,
+        0.8
+      ],
+      "min_votes": 3,
+      "miou": 61.488560335567634
+    },
+    {
+      "taus": [
+        0.5,
+        0.7
+      ],
+      "min_votes": 1,
+      "miou": 60.301731877835785
+    },
+    {
+      "taus": [
+        0.5,
+        0.7
+      ],
+      "min_votes": 2,
+      "miou": 60.42968679476422
+    },
+    {
+      "taus": [
+        0.6,
+        0.8
+      ],
+      "min_votes": 1,
+      "miou": 61.17302085003558
+    },
+    {
+      "taus": [
+        0.6,
+        0.8
+      ],
+      "min_votes": 2,
+      "miou": 61.683981104877915
+    }
+  ],
+  "local_grid": [
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.03,
+      "miou": 63.5487509488056
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.045,
+      "miou": 62.79285834449691
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.06,
+      "miou": 62.77598008419073
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.03,
+      "miou": 63.176718479874886
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.045,
+      "miou": 63.305718842414734
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.06,
+      "miou": 63.1126411311038
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.03,
+      "miou": 63.271520814690284
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.045,
+      "miou": 63.34160625529363
+    },
+    {
+      "local_temperature": 0.03,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.06,
+      "miou": 63.34478805583549
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.03,
+      "miou": 63.869473606082536
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.045,
+      "miou": 63.878984769765836
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.06,
+      "miou": 63.60164744422801
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.03,
+      "miou": 64.18450525257133
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.045,
+      "miou": 64.17872078612
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.06,
+      "miou": 64.02201388578845
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.03,
+      "miou": 64.2867941770064
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.045,
+      "miou": 64.41669639678686
+    },
+    {
+      "local_temperature": 0.045,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.06,
+      "miou": 64.02259064094396
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.03,
+      "miou": 63.89225066615201
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.045,
+      "miou": 63.73200071954861
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.06,
+      "miou": 63.41516518818935
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.03,
+      "miou": 63.98291110232629
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.045,
+      "miou": 63.981351892992755
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.06,
+      "miou": 63.81924803731582
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.03,
+      "miou": 64.38075721969855
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.045,
+      "miou": 64.0676071659324
+    },
+    {
+      "local_temperature": 0.06,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.06,
+      "miou": 63.64169795093626
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.03,
+      "miou": 63.718156286702666
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.045,
+      "miou": 63.88071294955356
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 1.0,
+      "cycle_temperature": 0.06,
+      "miou": 63.567801046957385
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.03,
+      "miou": 64.13599108061011
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.045,
+      "miou": 64.15316175309201
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 1.5,
+      "cycle_temperature": 0.06,
+      "miou": 63.90339217749501
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.03,
+      "miou": 64.38105233755986
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.045,
+      "miou": 64.63492127927361
+    },
+    {
+      "local_temperature": 0.075,
+      "fusion_weight": 2.0,
+      "cycle_temperature": 0.06,
+      "miou": 64.2280850514673
+    }
+  ],
+  "training_checks": {
+    "check_coco_1": {
+      "mg": 59.06770891806988,
+      "mg_local": 56.77439712024355,
+      "cycle": 54.37413956240069,
+      "semantic": 60.14600227442274
+    },
+    "check_lvis_0": {
+      "mg": 45.35463099725336,
+      "mg_local": 37.40571564355657,
+      "cycle": 42.172857385243454,
+      "semantic": 45.82998897590173
+    }
+  }
+}

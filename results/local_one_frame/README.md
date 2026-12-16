@@ -1,31 +1,4 @@
-# 局部特徵匹配與單幀修正
-
-兩個選用功能，沿用原本的 DINOv3 權重。下列數據來自獨立實驗程式。移植至此分支後，已對照 Lung 前 12 題逐像素結果，以及 16 部影片原始抽樣的推薦幀與修正前後每幀 IoU。
-
-## 單張參考圖的分割
-
-參考前景的不同部位可能有不同外觀。將去除位置偏差後的參考特徵分成 2×2 patch 區塊，各區塊分開平均前景、背景特徵並正規化。目標 patch 以各局部向量的面積乘 exp((cos−1)/0.045) 加權，前景票重過半就保留。沿用候選區為空時回傳空遮罩的規則。此選項會跳過一般分群與 SS，僅適用 1-shot。
-
-準備 data 與 pretrain 後，從 repo 根目錄執行。省略選項就維持原本流程。
-
-```bash
-for seed in 83 84 85; do
-  python inference_segmentation.py --dataset lung --num-workers 0 --seed "$seed" --exp-name "base-$seed"
-  python inference_segmentation.py --dataset lung --num-workers 0 --seed "$seed" --self-support 0.5 --ss-max-ref-drop 0.1 --exp-name "ss-$seed"
-  python inference_segmentation.py --dataset lung --num-workers 0 --seed "$seed" --local-matching --exp-name "local-$seed"
-done
-```
-
-Lung，ViT-L/16，1024，不開 CRF，單位為 mIoU。各 seed 內三種方法用相同配對。每次 600 題，三次共有 646 張不同目標影像。影像列舉順序和執行環境可能影響重跑數值。
-
-| seed | 原版 | SS + gate | 局部匹配 |
-|---|---:|---:|---:|
-| 83 | 76.88 | 76.88 | 87.32 |
-| 84 | 76.94 | 76.94 | 87.37 |
-| 85 | 77.45 | 77.40 | 87.53 |
-| 平均 | 77.09 | 77.07 | 87.41 |
-
-按目標圖分組重抽 5000 次，局部匹配相對 SS 的平均差 +10.33，95% 區間 [9.70, 10.95]。Lung 是初篩後選定的資料集，重抽配對不能證明跨資料集泛化。[完整摘要](lung.txt) 的 soft_only 是這裡的局部匹配，soft 為另行測試的 SS 融合，ot_only 為非平衡傳輸對照。
+# 代表幀選擇與單幀修正
 
 ## 影片多標一幀
 
