@@ -17,7 +17,7 @@
 
 ## 圖片端設定
 
-本版以 COCO-20i train fold 0 的 250 題重選 MG、Local Matching 和 Cycle 的參數。固定設定後，在 COCO train fold 1 與 LVIS train fold 0 各檢查 250 題。三組均使用 seed 0、單張參考圖，選參與檢查時關閉 CRF。
+本版以 COCO-20i train fold 0 的 250 題決定 MG、Local Matching 和 Cycle 的參數。固定設定後，在 COCO train fold 1 與 LVIS train fold 0 各檢查 250 題。三組均使用 seed 0、單張參考圖，選參與檢查時關閉 CRF。
 
 | 開發資料 mIoU (%) | MG | MG + Local + Cycle + Semantic |
 |---|---:|---:|
