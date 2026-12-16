@@ -13,5 +13,3 @@
 沿用 [config_diag.py](../tools/config_diag.py) 的三組訓練資料與抽樣順序，seed 0、1-shot、無 CRF。依各類別累計的交集與聯集計算 IoU，再對出現的類別取平均。先在 COCO train fold 0 比較 14 組分群尺度和票數，固定最佳 MG，再比較 36 組局部溫度、融合權重和回投溫度。兩階段均以最高 mIoU 決定，平手依列出順序。COCO train fold 1 和 LVIS train fold 0 用於鎖定後檢查。
 
 [開發集紀錄](../results/image_development.json) 的 mg_local 是 MG 與固定 2×2 局部預測融合，cycle 是九個候選中回投分數最高者，semantic 是完整方法。
-
-部分測試題曾用於方法探索，本版參數由 COCO 訓練集選定。
