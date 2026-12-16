@@ -36,9 +36,13 @@ ap.add_argument('--with-support', action='store_true',
 ap.add_argument('--area-gamma', type=float, default=0.0,
                 help='[Ours, round 21] trusted-frame score = stability * min(1, area / median candidate area) ** gamma, '
                      'so frames that cover only a part of the object (often MORE stable) are demoted; 0 = off (stability only)')
-ap.add_argument('--score', default='stab', choices=['stab', 'stab_back'],
+ap.add_argument('--score', default='stab', choices=['stab', 'stab_back', 'back'],
                 help='[Ours] trusted-frame score: stab = stability (final setting so far); stab_back = stability * back-projection '
-                     'score, i.e. the frame must also explain the KNOWN reference masks (pass 1 needs --back-score)')
+                     'score, i.e. the frame must also explain the KNOWN reference masks (pass 1 needs --back-score); '
+                     'back = back-projection score only')
+ap.add_argument('--feat-batch', type=int, default=8, help='frames per encoder batch (memory only)')
+ap.add_argument('--feat-cpu', action='store_true', help='keep the video features in CPU memory (memory only)')
+ap.add_argument('--per-video', default='', help='write per-video J/F (first --w) and the reliable frames to this JSON')
 ap.add_argument('--tag', default='')
 a = ap.parse_args()
 p1 = a.pass1.format(split=a.split, fold=a.fold); p2 = a.pass2.format(split=a.split, fold=a.fold)
@@ -50,20 +54,22 @@ unpack = lambda z: np.unpackbits(z['m'], axis=-1)[..., :EVAL[1]].astype(bool)
 @torch.no_grad()
 def feats(frames, q):
     out = []
-    for i in range(0, len(frames), 8):
-        x = torch.cat([m._transform(Image.open(f'{a.root}/{q}/origin/{f}').convert('RGB'))[None] for f in frames[i:i + 8]]).cuda()
-        out.append(F.normalize(m._extract_features(x[None])[0].float(), dim=1))      # (b, C, 64, 64)
+    for i in range(0, len(frames), a.feat_batch):
+        x = torch.cat([m._transform(Image.open(f'{a.root}/{q}/origin/{f}').convert('RGB'))[None] for f in frames[i:i + a.feat_batch]]).cuda()
+        y = F.normalize(m._extract_features(x[None])[0].float(), dim=1)                # (b, C, 64, 64)
+        out.append(y.cpu() if a.feat_cpu else y)
     return torch.cat(out)
 
 
 res = json.load(open(f'{p2}/results.json'))
 acc = {w: {} for w in a.w}
+per_video = {}
 t_feat = t_prop = 0.0; n_frames = 0
 for n, key in enumerate(res):
     c, q = key.split('/')
     z1 = np.load(f'{p1}/masks/{c}_{q}.npz'); z2 = np.load(f'{p2}/masks/{c}_{q}.npz')
     m1, m2, frames = unpack(z1), unpack(z2), [str(f) for f in z1['frames']]
-    score = z1['stab'] * z1['back'] if a.score == 'stab_back' else z1['stab']
+    score = {'stab': z1['stab'], 'back': z1['back'], 'stab_back': z1['stab'] * z1['back']}[a.score]
     ok = [t for t in np.argsort(-score) if m1[t].mean() >= 0.002][:a.k]
     if ok and a.area_gamma > 0:
         cand = [t for t in np.argsort(-z1['stab']) if m1[t].mean() >= 0.002]
@@ -88,7 +94,7 @@ for n, key in enumerate(res):
             ok = [cand[j] for j in np.argsort(score)[::-1][:a.k]]
     if ok:
         lab = F.interpolate(torch.from_numpy(m1[ok]).float()[:, None].cuda(), size=(h, w), mode='area').reshape(-1)  # (K*h*w)
-        ref = f[ok].permute(1, 0, 2, 3).reshape(C, -1)                           # (C, K*h*w)
+        ref = f[ok].permute(1, 0, 2, 3).reshape(C, -1).cuda()                    # (C, K*h*w)
         if a.with_support:
             sv = [str(x).split('/') for x in z1['support']]
             with torch.no_grad():
@@ -99,7 +105,7 @@ for n, key in enumerate(res):
             ref = torch.cat([ref, fs.permute(1, 0, 2, 3).reshape(C, -1)], 1); lab = torch.cat([lab, ls])
         prop = []
         for t in range(T):
-            s = f[t].reshape(C, -1).T @ ref                                     # (hw, Khw)
+            s = f[t].cuda().reshape(C, -1).T @ ref                              # (hw, Khw)
             v, i = s.topk(a.topk, dim=1)
             prop.append((torch.softmax(v / a.temp, 1) * lab[i]).sum(1).reshape(1, 1, h, w))
         prop = F.interpolate(torch.cat(prop), size=EVAL, mode='bilinear', align_corners=False)[:, 0].cpu().numpy()
@@ -110,9 +116,14 @@ for n, key in enumerate(res):
     for wt in a.w:
         p = (wt * prop + (1 - wt) * m2) > 0.5
         r = acc[wt].setdefault(int(c), [0.0, 0.0, 0])
-        r[0] += sum(db_eval_iou(g[t], p[t]) for t in range(T)); r[1] += sum(db_eval_boundary(g[t], p[t]) for t in range(T)); r[2] += T
+        jv = [db_eval_iou(g[t], p[t]) for t in range(T)]; fv = [db_eval_boundary(g[t], p[t]) for t in range(T)]
+        r[0] += sum(jv); r[1] += sum(fv); r[2] += T
+        if wt == a.w[0]:
+            per_video[key] = {'J': 100 * float(np.mean(jv)), 'F': 100 * float(np.mean(fv)), 'n': T, 'reliable': [int(t) for t in ok]}
     if (n + 1) % 20 == 0:
         print(n + 1, '/', len(res), flush=True)
+if a.per_video:
+    json.dump(per_video, open(a.per_video, 'w'), indent=1)
 print(f'time per frame: encoding {1000 * t_feat / n_frames:.0f} ms, propagation {1000 * t_prop / n_frames:.0f} ms')
 for wt in a.w:
     J = np.mean([100 * v[0] / v[2] for v in acc[wt].values()]); Fm = np.mean([100 * v[1] / v[2] for v in acc[wt].values()])

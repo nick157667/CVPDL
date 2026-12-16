@@ -31,3 +31,19 @@ python tools/fsvos_minivspw.py --split val --fold 0 --back-score \
 python tools/fsvos_propfuse.py --split val --fold 0 --w 1 --score stab_back \
   --pass1 'output/fsvos/{split}{fold}_tsel' --pass2 'output/fsvos/{split}{fold}_tsel'
 ```
+
+## 2. 影片：用 cycle-semantic 逐幀分割
+
+cycle-semantic 不使用 τ 選擇，所以沒有原本的穩定度。加上 `--back-score` 時，第一遍改記兩個分數，都不看目標影片的標註：
+
+- 穩定度：MG 每個切法和投票結果的平均 IoU
+- 反向比對分數：最終遮罩投回參考圖的 soft IoU，多張參考圖取平均
+
+第二遍的 `--score` 可選 `stab`、`back` 或 `stab_back`，請先在驗證類別上決定。長影片若顯示卡記憶體不足，可加 `--feat-batch 2 --feat-cpu`，只影響記憶體用量。`--per-video` 會把每部影片的 J、F 和選中的影格寫成 JSON。
+
+```bash
+python tools/fsvos_minivspw.py --split val --fold 0 --back-score --cfg '{"cycle_semantic":true}' \
+  --out output/fsvos/val0_cs
+python tools/fsvos_propfuse.py --split val --fold 0 --w 1 --score stab_back --feat-batch 2 --feat-cpu \
+  --pass1 'output/fsvos/{split}{fold}_cs' --pass2 'output/fsvos/{split}{fold}_cs'
+```

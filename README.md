@@ -55,7 +55,7 @@ python inference_segmentation.py "${common[@]}" --cycle-semantic --exp-name cycl
 
 **代表幀選擇**　若能多標一幀，系統會推薦前景外觀與全片最相似的影格，再把修正結果傳給其他幀。在 YouTube-VIS 2021 的 16 部影片、三組參考圖上，用真實遮罩模擬標註，排除該幀後平均 J&F 提升 6.38 點。隨機多標一幀也提升 5.19 點，兩者都包含人工標註的收益。[選幀指令、配對比較與限制](results/local_one_frame/README.md)
 
-**反向比對分數與多張參考圖**　挑可信影格時，除了分群穩定度，再加入「把預測投回參考圖」的分數（`--back-score`、`--score stab_back`，預設關閉）；cycle-semantic 也支援多張參考圖。[說明](README_video_back_score.md) · [詳細數據](docs/multi_reference_and_back_score.md)
+**反向比對分數與多張參考圖**　挑可信影格時，除了分群穩定度，再加入「把預測投回參考圖」的分數（`--back-score`、`--score stab_back`，預設關閉）；cycle-semantic 也支援多張參考圖，並可用於影片逐幀分割。[說明](README_video_back_score.md) · [詳細數據](docs/multi_reference_and_back_score.md)
 
 ## 來源與引用
 

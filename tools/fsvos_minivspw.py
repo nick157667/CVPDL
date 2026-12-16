@@ -81,6 +81,36 @@ class CachedRefINSID3(INSID3):
 cfg = json.loads(a.cfg)
 if a.back_score:
     cfg['back_score'] = True
+CYCLE_SCORES = bool(cfg.get('cycle_semantic')) and a.back_score
+if CYCLE_SCORES:
+    # [Ours, video + cycle-semantic] Cycle-semantic cannot use tau-select, which is where the stability score came
+    # from, so with --back-score two frame-reliability scores are recorded here (neither looks at the target label):
+    #   stab = mean IoU between each MG cut and their vote (how much the granularities agree)
+    #   back = back-projection soft IoU of the final patch mask onto the reference masks (mean over references)
+    # The model's output is not changed (the wrappers only read).
+    import models.local_matching as LM
+    _agg, _cs, REC = INSID3._aggregate_with_support, LM.cycle_semantic_mask, {'cuts': []}
+
+    def _agg_rec(self, *args, **kw):
+        out = _agg(self, *args, **kw)
+        REC['cuts'].append(out.detach().clone())
+        return out
+
+    @torch.no_grad()
+    def _cs_rec(reference, target, foreground, mg):
+        out = _cs(reference, target, foreground, mg)
+        ref, fg = reference.float(), foreground
+        if ref.dim() == 3:
+            ref, fg = ref[None], fg[None]
+        refs = F.normalize(ref, dim=1)
+        query = F.normalize(target.float().flatten(1).T, dim=1)
+        REC['back'] = float(LM.back_projection_iou(refs, query, fg, out[None]).mean())
+        ious = [float((c & mg).sum()) / max(float((c | mg).sum()), 1.0) for c in REC['cuts']]
+        REC['stab'] = sum(ious) / len(ious) if ious and mg.any() else 0.0
+        return out
+
+    INSID3._aggregate_with_support = _agg_rec
+    LM.cycle_semantic_mask = _cs_rec
 enc = _build_encoder('large').cuda().eval()
 model = CachedRefINSID3(encoder=enc, resize_to_orig_size=False, fast_ops=True, cluster_method='scipy',
                         mask_refiner='crf' if a.crf else None, **cfg)
@@ -145,7 +175,11 @@ with torch.no_grad():
             for fr in frames:
                 model._ref_images, model._ref_masks, model._orig_ref_size = refs
                 model.set_target(Image.open(f'{a.root}/{q}/origin/{fr}').convert('RGB'))
+                if CYCLE_SCORES:
+                    REC.update(cuts=[], stab=0.0, back=0.0)
                 p = model.segment()
+                if CYCLE_SCORES:
+                    model.last_stab, model.last_back = REC['stab'], REC['back']
                 stabs.append(getattr(model, 'last_stab', 0.0)); taus.append(getattr(model, 'last_tau', model.tau)); backs.append(getattr(model, 'last_back', 0.0))
                 p = F.interpolate(p[None, None].float(), size=EVAL, mode='nearest')[0, 0].bool().cpu().numpy()
                 g = np.array(Image.open(f'{a.root}/{q}/mask/{fr[:-4]}.png').resize(EVAL[::-1], Image.NEAREST)) == c
