@@ -43,6 +43,17 @@ ap.add_argument('--score', default='stab', choices=['stab', 'stab_back', 'back']
 ap.add_argument('--feat-batch', type=int, default=8, help='frames per encoder batch (memory only)')
 ap.add_argument('--feat-cpu', action='store_true', help='keep the video features in CPU memory (memory only)')
 ap.add_argument('--per-video', default='', help='write per-video J/F (first --w) and the reliable frames to this JSON')
+ap.add_argument('--labels-from', default='',
+                help='[Ours, video cycle-semantic] pass-1 dir whose masks are propagated from the selected frames; '
+                     'frames are still chosen with the --pass1 scores (default: --pass1 itself)')
+ap.add_argument('--agree-from', default='',
+                help='[Ours] second pass-1 dir (another method); trusted-frame score is multiplied by the per-frame IoU '
+                     'between the two methods, i.e. frames on which two different segmenters agree are trusted more')
+ap.add_argument('--labels-mix', default='',
+                help='[Ours] second pass-1 dir; trusted-frame soft labels = mean of the two methods masks')
+ap.add_argument('--only', default='', help='comma-separated query keys (class/video) to run; default all')
+ap.add_argument('--save-masks', default='', help='dir: save the final masks (packed) and trusted-frame indices per query')
+ap.add_argument('--dump', default='', help='write per-query J, F (frame sums) and n for every w to this json')
 ap.add_argument('--tag', default='')
 a = ap.parse_args()
 p1 = a.pass1.format(split=a.split, fold=a.fold); p2 = a.pass2.format(split=a.split, fold=a.fold)
@@ -64,12 +75,20 @@ def feats(frames, q):
 res = json.load(open(f'{p2}/results.json'))
 acc = {w: {} for w in a.w}
 per_video = {}
+per_q = {}
 t_feat = t_prop = 0.0; n_frames = 0
+only = set(a.only.split(',')) if a.only else None
 for n, key in enumerate(res):
+    if only is not None and key not in only:
+        continue
     c, q = key.split('/')
     z1 = np.load(f'{p1}/masks/{c}_{q}.npz'); z2 = np.load(f'{p2}/masks/{c}_{q}.npz')
     m1, m2, frames = unpack(z1), unpack(z2), [str(f) for f in z1['frames']]
     score = {'stab': z1['stab'], 'back': z1['back'], 'stab_back': z1['stab'] * z1['back']}[a.score]
+    if a.agree_from:
+        mo = unpack(np.load(f"{a.agree_from.format(split=a.split, fold=a.fold)}/masks/{c}_{q}.npz"))
+        inter = (m1 & mo).reshape(len(m1), -1).sum(1); uni = (m1 | mo).reshape(len(m1), -1).sum(1)
+        score = score * np.where(uni > 0, inter / np.maximum(uni, 1), 1.0)
     ok = [t for t in np.argsort(-score) if m1[t].mean() >= 0.002][:a.k]
     if ok and a.area_gamma > 0:
         cand = [t for t in np.argsort(-z1['stab']) if m1[t].mean() >= 0.002]
@@ -92,8 +111,14 @@ for n, key in enumerate(res):
                 own = labs[j].reshape(-1) > 0.5
                 score.append(float((pr & own).sum() / max(float((pr | own).sum()), 1.0)))
             ok = [cand[j] for j in np.argsort(score)[::-1][:a.k]]
+    if ok and a.labels_from:
+        m1 = unpack(np.load(f"{a.labels_from.format(split=a.split, fold=a.fold)}/masks/{c}_{q}.npz"))
+        ok = [t for t in ok if m1[t].mean() >= 0.002] or ok
     if ok:
         lab = F.interpolate(torch.from_numpy(m1[ok]).float()[:, None].cuda(), size=(h, w), mode='area').reshape(-1)  # (K*h*w)
+        if a.labels_mix:
+            mm = unpack(np.load(f"{a.labels_mix.format(split=a.split, fold=a.fold)}/masks/{c}_{q}.npz"))
+            lab = 0.5 * lab + 0.5 * F.interpolate(torch.from_numpy(mm[ok]).float()[:, None].cuda(), size=(h, w), mode='area').reshape(-1)
         ref = f[ok].permute(1, 0, 2, 3).reshape(C, -1).cuda()                    # (C, K*h*w)
         if a.with_support:
             sv = [str(x).split('/') for x in z1['support']]
@@ -113,6 +138,11 @@ for n, key in enumerate(res):
         prop = m2.astype(np.float32)
     t_prop += time.time() - t0
     g = np.stack([np.array(Image.open(f'{a.root}/{q}/mask/{fr[:-4]}.png').resize(EVAL[::-1], Image.NEAREST)) == int(c) for fr in frames])
+    if a.save_masks:
+        os.makedirs(a.save_masks, exist_ok=True)
+        pf = (a.w[-1] * prop + (1 - a.w[-1]) * m2) > 0.5
+        np.savez_compressed(f'{a.save_masks}/{c}_{q}.npz', m=np.packbits(pf, axis=-1), trusted=np.array(ok, dtype=int),
+                            frames=np.array(frames))
     for wt in a.w:
         p = (wt * prop + (1 - wt) * m2) > 0.5
         r = acc[wt].setdefault(int(c), [0.0, 0.0, 0])
@@ -120,6 +150,7 @@ for n, key in enumerate(res):
         r[0] += sum(jv); r[1] += sum(fv); r[2] += T
         if wt == a.w[0]:
             per_video[key] = {'J': 100 * float(np.mean(jv)), 'F': 100 * float(np.mean(fv)), 'n': T, 'reliable': [int(t) for t in ok]}
+        per_q.setdefault(str(wt), {})[key] = dict(cls=int(c), J=float(sum(jv)), F=float(sum(fv)), n=T)
     if (n + 1) % 20 == 0:
         print(n + 1, '/', len(res), flush=True)
 if a.per_video:
@@ -128,3 +159,5 @@ print(f'time per frame: encoding {1000 * t_feat / n_frames:.0f} ms, propagation 
 for wt in a.w:
     J = np.mean([100 * v[0] / v[2] for v in acc[wt].values()]); Fm = np.mean([100 * v[1] / v[2] for v in acc[wt].values()])
     print(f'{a.split}{a.fold} {a.tag} k={a.k} loo={a.loo_m} ag={a.area_gamma}  w={wt}:  J {J:.1f}  F {Fm:.1f}  J&F {(J + Fm) / 2:.1f}')
+if a.dump:
+    json.dump(per_q, open(a.dump, 'w'))

@@ -52,6 +52,9 @@ ap.add_argument('--vipmt-support', action='store_true',
 ap.add_argument('--back-score', action='store_true',
                 help='[Ours] also save a back-projection score per frame: soft IoU between the 5 reference masks and the '
                      'prediction projected back onto them (used by fsvos_propfuse.py --score stab_back)')
+ap.add_argument('--oracle-self', action='store_true',
+                help='[Ours, diagnostic] replace the LAST support with a frame of the QUERY video itself (ground-truth mask); '
+                     'the other supports stay identical to the run without this flag (separate rng)')
 ap.add_argument('--out', required=True)
 a = ap.parse_args()
 os.makedirs(f'{a.out}/masks', exist_ok=True)
@@ -130,6 +133,8 @@ with torch.no_grad():
                 sup_frames = [(v, rng.choice(sorted(os.listdir(f'{a.root}/{v}/origin')))[:-4]) for v in sup]
             else:
                 sup_frames = [(v, rng.choice(vids[v])) for v in sup]
+            if a.oracle_self:
+                sup_frames[-1] = (q, random.Random(f'{c}/{q}').choice(vids[q]))
             key = f'{c}/{q}'
             if key in res:
                 continue
